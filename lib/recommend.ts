@@ -27,7 +27,7 @@ function raw(p: Pole, code: string, s: Prof): number | null {
     case "Q": return s.perItem === null ? null : -s.perItem;
     case "D": return s.perItem;
     case "A": return 100 - s.recordPct;
-    case "H": return noCsat(code) ? 0 : s.real && s.rate ? 100 - (s.real / s.rate) * 100 : 50;
+    case "H": return noCsat(code) ? 0 : 100; // 경쟁률은 추천에 쓰지 않음(대표 2026-11-30)
   }
 }
 
@@ -53,7 +53,7 @@ function reason(p: Pole, code: string, s: Prof): string {
     case "E": return `서술형 ${100 - (s.shortPct ?? 0)}%${s.proof ? `, 증명 ${s.proof}%` : ""}`;
     case "Q": case "D": return `${s.minutes}분에 ${s.items}문항, 문항당 ${s.perItem}분`;
     case "A": return s.recordPct ? `학생부 ${s.recordPct}%만 반영` : "학생부를 보지 않음";
-    case "H": return noCsat(code) ? "수능 최저 없음" : s.real && s.rate ? `최저를 맞추면 경쟁률 ${s.rate.toFixed(1)} → ${s.real.toFixed(1)} : 1` : "수능 최저가 있어 응시자 일부가 걸러짐";
+    case "H": return noCsat(code) ? "수능 최저 없음" : "수능 최저가 있어 수능 공부가 그대로 무기가 됨";
   }
 }
 

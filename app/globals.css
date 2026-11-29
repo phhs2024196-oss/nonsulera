@@ -388,3 +388,12 @@ b.hot, .hot { color: var(--seal); }
 .skill-stage span { font-size: 18px; color: var(--seal); font-weight: 700; }
 .skill-stage b { font-size: 32px; }
 .skill-stage i { font-style: normal; color: #8a8f98; font-size: 18px; }
+
+/* 대학 추천(실력·유형·최저) */
+.rec-basis ul, .rec-top ol { margin: 6px 0 0 18px; padding: 0; line-height: 1.8; }
+.rec-top { margin-top: 14px; }
+.rec-box { background: #f6f7f9; border-radius: 10px; padding: 12px 14px; margin: 10px 0 12px; font-size: 14.5px; }
+.rec-box ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.7; }
+.rec-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rec-head b { font-size: 26px; color: var(--seal); }
+.rec-head span:nth-child(2) { font-weight: 700; }
