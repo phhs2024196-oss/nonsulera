@@ -32,7 +32,7 @@ export function bankStats() {
 // ---------- 표시: $$..$$ 블록, $..$ 줄 안 수식, 빈 줄은 문단 ----------
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const tex = (t: string, display: boolean) => {
-  try { return katex.renderToString(t, { throwOnError: false, displayMode: display, output: "html" }); } catch { return esc(t); }
+  try { return katex.renderToString(t, { throwOnError: false, strict: false, displayMode: display, output: "html" }); } catch { return esc(t); }
 };
 export function richHtml(src: string) {
   return src.split(/\n\s*\n/).map((para) => {
