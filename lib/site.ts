@@ -75,7 +75,6 @@ export const books = [
   { key: "gisaeng", title: "기생기사", kind: "기출 해설" },
   { key: "baekjeon", title: "백전불태", kind: "실전 모의논술" },
   { key: "sokjeon", title: "속전속결", kind: "2주 완성" },
-  { key: "sangjeon", title: "상전벽해", kind: "2028 개편 대비" },
 ];
 
 export const grades = ["고1", "고2", "고3", "N수", "학부모", "교사·강사"];
