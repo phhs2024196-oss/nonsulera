@@ -7,6 +7,8 @@ import { schoolName } from "@/lib/diag";
 import { qna } from "@/lib/qna";
 import Link from "next/link";
 import { shortName, pastItems, bookSources, plannedBooks } from "@/lib/notes";
+import { bankStats, bankBuilt } from "@/lib/skill";
+import { STAGES } from "@/lib/skill-shared";
 
 export const metadata: Metadata = { title: "관리자", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -24,7 +26,7 @@ const nameOf = (k: string) => {
 };
 const fixed: Record<string, string> = {
   "/": "첫 화면", "/books": "교재 소개", "/materials": "무료 자료 목록", "/qna": "질문과 답 목록", "/test": "논술 유형 검사",
-  "/grading": "답안 첨삭 안내", "/notes": "기출 오답 노트", "/notes/print": "오답 요약(인쇄)", "/notes/report": "약점 리포트", "/qna/ask": "질문하기", "/login": "로그인", "/me": "내 정보", "/privacy": "개인정보 처리방침", "/admin": "관리자", "/diagnosis": "내 대학 진단",
+  "/grading": "답안 첨삭 안내", "/notes": "기출 오답 노트", "/notes/print": "오답 요약(인쇄)", "/notes/report": "약점 리포트", "/qna/ask": "질문하기", "/login": "로그인", "/me": "내 정보", "/privacy": "개인정보 처리방침", "/admin": "관리자", "/diagnosis": "내 대학 진단", "/skill": "실력 검사",
 };
 const pageName = (path: string) => {
   const p = (path || "/").split("?")[0].replace(/\/$/, "") || "/";
@@ -36,6 +38,7 @@ const pageName = (path: string) => {
   m = p.match(/^\/test\/result\/([^/]+)$/);
   if (m) return `유형 검사 결과: ${m[1]} ${types[m[1]]?.name ?? ""}`.trim();
   if (p.startsWith("/notes/report/")) return "약점 리포트";
+  if (p.startsWith("/skill/")) return "실력 검사 응시";
   m = p.match(/^\/notes\/([^/]+)$/);
   if (m) return `오답 노트: ${shortName(m[1])}`;
   m = p.match(/^\/download\/([^/]+)$/);
@@ -98,6 +101,9 @@ export default async function Admin() {
   const ns = (m3 ?? { causes: [] }) as R;
   const { data: m4 } = await sb.rpc("admin_reports_stats");
   const rs = (m4 ?? { top_units: [] }) as R;
+  const { data: m5 } = await sb.rpc("admin_skill_stats");
+  const sk = (m5 ?? { subjects: [], stages: [], items: [] }) as R;
+  const bank = bankStats();
   const ms = (m2 ?? { questions: [], notices: [], wrong_top: [], notes_schools: [], notes_by_status: {} }) as R;
   const openQ = (ms.questions as R[]).filter((q) => q.status === "open").length;
   const itemName = (id: string, school: string) => {
@@ -180,6 +186,12 @@ export default async function Admin() {
         <Box title="오답 노트: 많이 틀린 문항">
           <Table head={["문항", "회원 수"]} rows={(ms.wrong_top as R[]).map((r) => [itemName(r.item_id, r.school), r.n])} bar={1} />
           <Table head={["학교", "쓴 회원", "표시"]} rows={(ms.notes_schools as R[]).map((r) => [shortName(r.school), r.users, r.n])} bar={1} />
+        </Box>
+        <Box title="실력 검사">
+          <Table head={["과목", "문항 은행", "쉬움·보통·어려움·최상", "응시", "평균"]} rows={bank.map((b) => { const a = (sk.subjects as R[]).find((x) => x.subj === b.key); return [b.name, `${b.n} (${b.schools}개교)`, [1, 2, 3, 4].map((t) => b.tiers[t] ?? 0).join("·"), a ? `${a.n} (${a.users}명)` : 0, a?.avg ?? "-"]; })} />
+          <Table head={["단계", "응시"]} rows={(sk.stages as R[]).map((r) => [`${r.stage}단 ${STAGES.find((s) => s.stage === r.stage)?.title ?? ""}`, r.n])} bar={1} />
+          <Table head={["정답률 낮은 문항(3회 이상)", "응시", "정답률"]} rows={(sk.items as R[]).map((r) => [r.id, r.n, `${r.pct}%`])} />
+          <p className="faint">은행 {bankBuilt} 생성 · 다시 만들기: scripts/skill-bank/README.md</p>
         </Box>
         <Box title="찜 많이 된 대학 (대학 진단)">
           <Table head={["대학", "회원 수"]} rows={(st.saved_schools as R[]).map((r) => [schoolName(r.code), r.n])} bar={1} />

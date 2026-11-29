@@ -3,6 +3,7 @@ import AuthLink from "./AuthLink";
 
 const links = [
   { href: "/test", label: "유형 검사" },
+  { href: "/skill", label: "실력 검사" },
   { href: "/diagnosis", label: "대학 진단" },
   { href: "/notes", label: "오답 노트" },
   { href: "/materials", label: "무료 자료" },

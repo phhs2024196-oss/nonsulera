@@ -363,3 +363,28 @@ b.hot, .hot { color: var(--seal); }
 .tag.fit { background: #fff; border: 1px solid var(--seal); color: var(--seal); }
 .diag-card.tier-edge { border-color: var(--seal); border-style: dashed; }
 .diag-links { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 0; font-size: 14px; }
+
+/* 실력검사 */
+.skill-subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
+.skill-subj { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid #e3e5e9; border-radius: 12px; text-decoration: none; color: var(--ink); }
+.skill-subj:hover { border-color: var(--seal); }
+.skill-subj b { font-size: 18px; }
+.skill-subj .faint { font-size: 13px; }
+.note-box { background: #f6f7f9; border-radius: 10px; padding: 14px 16px; }
+.skill-items { list-style: none; padding: 0; margin: 28px 0; }
+.skill-items > li { border: 1px solid #e3e5e9; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.skill-items > li.ok { border-color: #2f7d4f; }
+.skill-items > li.no { border-color: var(--seal); }
+.skill-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+.skill-body { font-size: 15.5px; line-height: 1.75; overflow-x: auto; }
+.skill-body p { margin: 0 0 10px; }
+.sk-stims { background: #f6f7f9; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 14.5px; }
+.sk-q { font-weight: 600; }
+.skill-ans { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+.skill-ans input { flex: 1; min-width: 0; padding: 10px 12px; font-size: 16px; border: 1px solid #cfd3d9; border-radius: 8px; }
+.skill-check { margin-top: 10px; font-size: 15px; }
+.skill-result { border: 2px solid var(--seal); border-radius: 14px; padding: 22px; margin: 20px 0; }
+.skill-stage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 6px 0 10px; }
+.skill-stage span { font-size: 18px; color: var(--seal); font-weight: 700; }
+.skill-stage b { font-size: 32px; }
+.skill-stage i { font-style: normal; color: #8a8f98; font-size: 18px; }
