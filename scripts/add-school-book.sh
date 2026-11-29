@@ -26,9 +26,14 @@ if not name:
         p = json.load(open("lib/data/past-items.json"))["names"].get(code, code)
         name = p.replace("여자대학교", "여대").replace("대학교", "대")
 p = "lib/data/school-books.json"
+import os
+old = next((r for r in json.load(open(p)) if r["code"] == code), {})
 rows = [r for r in json.load(open(p)) if r["code"] != code]
-rows.append({"code": code, "name": name, "file": f"/files/schools/jipijigi-{low}.pdf",
-             "updated": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d"), "pages": pages or None})
+row = {"code": code, "name": name, "file": f"/files/schools/jipijigi-{low}.pdf",
+       "updated": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d"), "pages": pages or None}
+summ = os.environ.get("SUMMARY") or old.get("summary")  # 판마다 소개 문구(없으면 공통 문구)
+if summ: row["summary"] = summ
+rows.append(row)
 rows.sort(key=lambda r: r["name"])
 json.dump(rows, open(p, "w"), ensure_ascii=False, indent=1)
 print(f"{name} 학교편 {pages}쪽 추가 → /download/jipijigi-{low}")

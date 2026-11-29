@@ -22,7 +22,7 @@ export type Material = {
 };
 
 /** 학교편 지피지기: scripts/add-school-book.sh가 lib/data/school-books.json에 추가한다 */
-export const schoolBooks = schoolBookData as { code: string; name: string; file: string; updated: string; pages?: number }[];
+export const schoolBooks = schoolBookData as { code: string; name: string; file: string; updated: string; pages?: number; summary?: string }[];
 
 export const materials: Material[] = [
   {
@@ -62,7 +62,7 @@ export const materials: Material[] = [
     file: b.file,
     pages: b.pages,
     updated: b.updated,
-    summary: `${b.name} 수리논술의 시험 형식, 자주 나오는 단원, 채점 기준, 대표 기출, 준비 플랜을 한 권에 담았어요.`,
+    summary: b.summary ?? `${b.name} 수리논술의 시험 형식, 자주 나오는 단원, 채점 기준, 대표 기출, 준비 플랜을 한 권에 담았어요.`,
   })),
 ];
 
