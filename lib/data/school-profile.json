@@ -1,0 +1,1570 @@
+{
+ "built": "2026-11-29",
+ "note": "출제 특징은 기출 DB 최근 3개년 문항(10문항 이상인 학교만), 경쟁률·충족률·합격자 내신은 2026학년도 대학 공개 입시결과(9등급제), 시험 형식은 2027 모집요강.",
+ "schools": {
+  "GCU": {
+   "name": "가천대",
+   "minutes": null,
+   "items": null,
+   "perItem": null,
+   "recordPct": 0,
+   "rate": 32.48,
+   "real": null,
+   "pass": null,
+   "naesin": 4.46,
+   "naesinMetric": "최종등록자 학생부등급 50%컷",
+   "n": 124,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 51,
+    "수학Ⅱ": 48,
+    "미적분": 14,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 99,
+   "proof": 0,
+   "cls": 17,
+   "visual": 26,
+   "lvl": 3.81,
+   "topUnits": [
+    "지수함수와 로그함수",
+    "삼각함수",
+    "미분"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "점화"
+   ]
+  },
+  "CUK": {
+   "name": "가톨릭대",
+   "minutes": 90,
+   "items": 3,
+   "perItem": null,
+   "recordPct": 0,
+   "rate": 13.81,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 23,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 26,
+    "수학Ⅱ": 52,
+    "미적분": 43,
+    "확률과통계": 13,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 26,
+   "visual": 30,
+   "lvl": 4.78,
+   "topUnits": [
+    "미분",
+    "수열",
+    "적분법"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "전수"
+   ]
+  },
+  "KNG": {
+   "name": "강남대",
+   "minutes": 60,
+   "items": 10,
+   "perItem": 6.0,
+   "recordPct": 20,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 23,
+   "years": "2026·2027",
+   "units": {
+    "수학Ⅰ": 48,
+    "수학Ⅱ": 52,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 4,
+   "proof": 0,
+   "cls": 30,
+   "visual": 17,
+   "lvl": 3.3,
+   "topUnits": [
+    "미분",
+    "지수함수와 로그함수",
+    "삼각함수"
+   ],
+   "topForms": [
+    "추론",
+    "분류"
+   ]
+  },
+  "KKU": {
+   "name": "건국대",
+   "minutes": 100,
+   "items": 4,
+   "perItem": 25.0,
+   "recordPct": 0,
+   "rate": 58.05,
+   "real": null,
+   "pass": 65.77,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 18,
+   "years": "2024·2025·2026",
+   "units": {
+    "수학Ⅰ": 50,
+    "수학Ⅱ": 33,
+    "미적분": 56,
+    "확률과통계": 17,
+    "기하": 6
+   },
+   "geom": 6,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 22,
+   "visual": 28,
+   "lvl": 4.5,
+   "topUnits": [
+    "미분법",
+    "적분법",
+    "경우의 수"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "최적2단"
+   ]
+  },
+  "KGU": {
+   "name": "경기대",
+   "minutes": 100,
+   "items": 2,
+   "perItem": 50.0,
+   "recordPct": 10,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": 4.849,
+   "naesinMetric": "최종등록자 교과등급 평균",
+   "n": 13,
+   "years": "2025·2026",
+   "units": {
+    "수학Ⅰ": 54,
+    "수학Ⅱ": 54,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 0,
+   "visual": 23,
+   "lvl": 3.54,
+   "topUnits": [
+    "미분",
+    "수열",
+    "지수함수와 로그함수"
+   ],
+   "topForms": [
+    "추론",
+    "최적2단",
+    "일반화"
+   ]
+  },
+  "KNU": {
+   "name": "경북대",
+   "minutes": 100,
+   "items": 3,
+   "perItem": 33.3,
+   "recordPct": 30,
+   "rate": 11.79,
+   "real": 4.53,
+   "pass": null,
+   "naesin": 4.12,
+   "naesinMetric": "입학자 학생부등급 평균",
+   "n": 20,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 30,
+    "수학Ⅱ": 60,
+    "미적분": 90,
+    "확률과통계": 5,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 20,
+   "cls": 15,
+   "visual": 25,
+   "lvl": 5.25,
+   "topUnits": [
+    "적분법",
+    "수열의 극한",
+    "미분법"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "존재"
+   ]
+  },
+  "KHU": {
+   "name": "경희대",
+   "minutes": 120,
+   "items": 6,
+   "perItem": 20.0,
+   "recordPct": 0,
+   "rate": 35.53,
+   "real": null,
+   "pass": 40.88,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 25,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 8,
+    "수학Ⅱ": 24,
+    "미적분": 40,
+    "확률과통계": 28,
+    "기하": 40
+   },
+   "geom": 36,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 24,
+   "visual": 48,
+   "lvl": 4.64,
+   "topUnits": [
+    "공간도형과 공간좌표",
+    "통계",
+    "확률"
+   ],
+   "topForms": [
+    "분류",
+    "추론",
+    "최적2단"
+   ]
+  },
+  "KU": {
+   "name": "고려대",
+   "minutes": 80,
+   "items": null,
+   "perItem": null,
+   "recordPct": 0,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 24,
+   "years": "2025·2026",
+   "units": {
+    "수학Ⅰ": 8,
+    "수학Ⅱ": 42,
+    "미적분": 58,
+    "확률과통계": 21,
+    "기하": 29
+   },
+   "geom": 25,
+   "shortPct": 0,
+   "proof": 4,
+   "cls": 25,
+   "visual": 25,
+   "lvl": 4.38,
+   "topUnits": [
+    "평면벡터",
+    "미분",
+    "미분법"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "최적2단"
+   ]
+  },
+  "KUS": {
+   "name": "고려대(세종)",
+   "minutes": 120,
+   "items": 6,
+   "perItem": 20.0,
+   "recordPct": 0,
+   "rate": 2.04,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 18,
+   "years": "2025·2026",
+   "units": {
+    "수학Ⅰ": 33,
+    "수학Ⅱ": 44,
+    "미적분": 56,
+    "확률과통계": 11,
+    "기하": 11
+   },
+   "geom": 6,
+   "shortPct": 6,
+   "proof": 0,
+   "cls": 11,
+   "visual": null,
+   "lvl": 4.67,
+   "topUnits": [],
+   "topForms": [
+    "추론",
+    "구성",
+    "분류"
+   ]
+  },
+  "KW": {
+   "name": "광운대",
+   "minutes": 120,
+   "items": 2,
+   "perItem": 60.0,
+   "recordPct": 20,
+   "rate": 24.55,
+   "real": null,
+   "pass": null,
+   "naesin": 4.19,
+   "naesinMetric": "최종등록자 환산점수 70%컷 학생의 학생부등급(진로선택제외)",
+   "n": 14,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 79,
+    "수학Ⅱ": 79,
+    "미적분": 71,
+    "확률과통계": 36,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 7,
+   "cls": 36,
+   "visual": 50,
+   "lvl": 4.14,
+   "topUnits": [
+    "미분",
+    "미분법",
+    "수열의 극한"
+   ],
+   "topForms": [
+    "분류",
+    "추론",
+    "구성"
+   ]
+  },
+  "KMU": {
+   "name": "국민대",
+   "minutes": 90,
+   "items": 10,
+   "perItem": 9.0,
+   "recordPct": 0,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 24,
+   "years": "2026",
+   "units": {
+    "수학Ⅰ": 38,
+    "수학Ⅱ": 29,
+    "미적분": 62,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 100,
+   "proof": 0,
+   "cls": 21,
+   "visual": 12,
+   "lvl": 3.62,
+   "topUnits": [
+    "적분법",
+    "수열",
+    "미분법"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "일반화"
+   ]
+  },
+  "DKU": {
+   "name": "단국대(죽전)",
+   "minutes": 120,
+   "items": 2,
+   "perItem": 60.0,
+   "recordPct": 10,
+   "rate": 14.56,
+   "real": null,
+   "pass": null,
+   "naesin": 4.18,
+   "naesinMetric": "최종등록자 학생부등급 평균",
+   "n": 14,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 36,
+    "수학Ⅱ": 86,
+    "미적분": 86,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 43,
+   "visual": 71,
+   "lvl": 4.86,
+   "topUnits": [
+    "적분법",
+    "적분",
+    "미분"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "전수"
+   ]
+  },
+  "DSW": {
+   "name": "덕성여대",
+   "minutes": 90,
+   "items": 2,
+   "perItem": 45.0,
+   "recordPct": 0,
+   "rate": 19.42,
+   "real": null,
+   "pass": 56.0,
+   "naesin": 4.76,
+   "naesinMetric": "최종등록자 등급평균(과학기술대학; 교과=고교추천"
+  },
+  "DGU": {
+   "name": "동국대",
+   "minutes": 90,
+   "items": 3,
+   "perItem": 30.0,
+   "recordPct": 30,
+   "rate": 29.6,
+   "real": 10.62,
+   "pass": null,
+   "naesin": 2.87,
+   "naesinMetric": "최종등록자 평균: 교과=학교장추천인재(전 교과목)",
+   "n": 15,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 13,
+    "수학Ⅱ": 27,
+    "미적분": 60,
+    "확률과통계": 20,
+    "기하": 27
+   },
+   "geom": 27,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 0,
+   "visual": 50,
+   "lvl": 4.27,
+   "topUnits": [
+    "미분법",
+    "통계",
+    "공간도형과 공간좌표"
+   ],
+   "topForms": [
+    "최적2단",
+    "추론",
+    "전수"
+   ]
+  },
+  "DDW": {
+   "name": "동덕여대",
+   "minutes": 60,
+   "items": 8,
+   "perItem": 7.5,
+   "recordPct": 0,
+   "rate": 6.11,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 17,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 47,
+    "수학Ⅱ": 53,
+    "미적분": 35,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 6,
+   "proof": 0,
+   "cls": 29,
+   "visual": 0,
+   "lvl": 4.0,
+   "topUnits": [],
+   "topForms": [
+    "추론",
+    "분류",
+    "구성"
+   ]
+  },
+  "SYU": {
+   "name": "삼육대",
+   "minutes": 80,
+   "items": 13,
+   "perItem": 6.2,
+   "recordPct": 0,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 62,
+   "years": "2024·2025·2026",
+   "units": {
+    "수학Ⅰ": 48,
+    "수학Ⅱ": 55,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 19,
+   "proof": 0,
+   "cls": 16,
+   "visual": 0,
+   "lvl": 3.32,
+   "topUnits": [
+    "적분",
+    "미분",
+    "삼각함수"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "최적2단"
+   ]
+  },
+  "SMU": {
+   "name": "상명대",
+   "minutes": 60,
+   "items": 10,
+   "perItem": 6.0,
+   "recordPct": 10,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": 4.58,
+   "naesinMetric": "최종등록자 평균(교과=고교추천",
+   "n": 20,
+   "years": "2025·2026",
+   "units": {
+    "수학Ⅰ": 60,
+    "수학Ⅱ": 40,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 100,
+   "proof": 0,
+   "cls": 15,
+   "visual": 0,
+   "lvl": 3.25,
+   "topUnits": [
+    "수열",
+    "지수함수와 로그함수",
+    "미분"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "점화"
+   ]
+  },
+  "SGU": {
+   "name": "서강대",
+   "minutes": 100,
+   "items": null,
+   "perItem": null,
+   "recordPct": 20,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 12,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 50,
+    "수학Ⅱ": 67,
+    "미적분": 92,
+    "확률과통계": 0,
+    "기하": 17
+   },
+   "geom": 17,
+   "shortPct": 0,
+   "proof": 8,
+   "cls": 42,
+   "visual": 75,
+   "lvl": 4.67,
+   "topUnits": [
+    "미분법",
+    "이차곡선",
+    "미분"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "최적2단"
+   ]
+  },
+  "SKU": {
+   "name": "서경대",
+   "minutes": 60,
+   "items": 8,
+   "perItem": 7.5,
+   "recordPct": 0,
+   "rate": 13.98,
+   "real": null,
+   "pass": null,
+   "naesin": 4.82,
+   "naesinMetric": "최종합격자 학생부 교과 50%컷 등급(교과=교과균형",
+   "n": 24,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 50,
+    "수학Ⅱ": 50,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 25,
+   "proof": 0,
+   "cls": 0,
+   "visual": 0,
+   "lvl": 3.17,
+   "topUnits": [
+    "지수함수와 로그함수",
+    "미분"
+   ],
+   "topForms": [
+    "추론",
+    "구성"
+   ]
+  },
+  "SNUT": {
+   "name": "서울과기대",
+   "minutes": 100,
+   "items": 3,
+   "perItem": 33.3,
+   "recordPct": 20,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": 3.85,
+   "naesinMetric": "입학생(최종등록자) 평균 등급(교과=고교추천",
+   "n": 18,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 89,
+    "수학Ⅱ": 72,
+    "미적분": 56,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 100,
+   "proof": 0,
+   "cls": 0,
+   "visual": 56,
+   "lvl": 3.72,
+   "topUnits": [
+    "적분법",
+    "수열의 극한",
+    "삼각함수"
+   ],
+   "topForms": [
+    "추론",
+    "구성",
+    "일반화"
+   ]
+  },
+  "UOS": {
+   "name": "서울시립대",
+   "minutes": 120,
+   "items": 4,
+   "perItem": 30.0,
+   "recordPct": 0,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": 3.96,
+   "naesinMetric": "최종등록자 학생부 전 교과 등급 평균(교과=지역균형 자연계열",
+   "n": 20,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 20,
+    "수학Ⅱ": 55,
+    "미적분": 40,
+    "확률과통계": 25,
+    "기하": 25
+   },
+   "geom": 10,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 15,
+   "visual": null,
+   "lvl": 4.95,
+   "topUnits": [],
+   "topForms": [
+    "구성",
+    "최적2단",
+    "분류"
+   ]
+  },
+  "SWU": {
+   "name": "서울여대",
+   "minutes": 90,
+   "items": null,
+   "perItem": null,
+   "recordPct": 20,
+   "rate": 25.3,
+   "real": 21.5,
+   "pass": null,
+   "naesin": 4.25,
+   "naesinMetric": "교과=교과우수자 학생부등급 50%cut",
+   "n": 10,
+   "years": "2026·2027",
+   "units": {
+    "수학Ⅰ": 40,
+    "수학Ⅱ": 60,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 10,
+   "cls": 10,
+   "visual": 60,
+   "lvl": 3.4,
+   "topUnits": [
+    "수열",
+    "다항함수의 미분법",
+    "이차함수"
+   ],
+   "topForms": [
+    "추론",
+    "최적2단",
+    "구성"
+   ]
+  },
+  "SKKU": {
+   "name": "성균관대",
+   "minutes": 100,
+   "items": 3,
+   "perItem": 33.3,
+   "recordPct": 0,
+   "rate": 106.24,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 27,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 52,
+    "수학Ⅱ": 67,
+    "미적분": 0,
+    "확률과통계": 4,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 37,
+   "visual": 30,
+   "lvl": 4.52,
+   "topUnits": [
+    "미분",
+    "적분",
+    "수열"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "전수"
+   ]
+  },
+  "SSWU": {
+   "name": "성신여대",
+   "minutes": 100,
+   "items": null,
+   "perItem": null,
+   "recordPct": 0,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 20,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 40,
+    "수학Ⅱ": 50,
+    "미적분": 80,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 0,
+   "visual": 55,
+   "lvl": 4.05,
+   "topUnits": [
+    "미분법",
+    "적분법",
+    "적분"
+   ],
+   "topForms": [
+    "추론",
+    "존재"
+   ]
+  },
+  "SJU": {
+   "name": "세종대",
+   "minutes": 120,
+   "items": null,
+   "perItem": null,
+   "recordPct": 0,
+   "rate": 27.12,
+   "real": null,
+   "pass": null,
+   "naesin": 4.0,
+   "naesinMetric": "최종등록자 학생부등급평균(진로선택 제외) 자연계열 요약",
+   "n": 24,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 12,
+    "수학Ⅱ": 42,
+    "미적분": 83,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 25,
+   "visual": 33,
+   "lvl": 4.79,
+   "topUnits": [
+    "적분법",
+    "미분",
+    "미분법"
+   ],
+   "topForms": [
+    "분류",
+    "추론",
+    "최적2단"
+   ]
+  },
+  "USW": {
+   "name": "수원대",
+   "minutes": 80,
+   "items": 15,
+   "perItem": 5.3,
+   "recordPct": 0,
+   "rate": 13.08,
+   "real": null,
+   "pass": null,
+   "naesin": 4.7,
+   "naesinMetric": "최종합격자 학생부성적(평균) 자연계 10개 학과 단순평균",
+   "n": 32,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 44,
+    "수학Ⅱ": 56,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 3,
+   "cls": 0,
+   "visual": 25,
+   "lvl": 3.31,
+   "topUnits": [
+    "미분",
+    "지수함수와 로그함수",
+    "적분"
+   ],
+   "topForms": [
+    "추론",
+    "일반화",
+    "최적2단"
+   ]
+  },
+  "SMWU": {
+   "name": "숙명여대",
+   "minutes": 100,
+   "items": 3,
+   "perItem": 33.3,
+   "recordPct": 15,
+   "rate": 33.34,
+   "real": null,
+   "pass": null,
+   "naesin": 3.38,
+   "naesinMetric": "전체합격자(최초+충원) 교과등급 평균 자연계열 소계",
+   "n": 28,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 43,
+    "수학Ⅱ": 54,
+    "미적분": 57,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 25,
+   "cls": 18,
+   "visual": 39,
+   "lvl": 3.96,
+   "topUnits": [
+    "적분법",
+    "방정식과 부등식",
+    "미분"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "존재"
+   ]
+  },
+  "SSU": {
+   "name": "숭실대",
+   "minutes": 100,
+   "items": null,
+   "perItem": null,
+   "recordPct": 10,
+   "rate": 37.98,
+   "real": 12.35,
+   "pass": 57.34,
+   "naesin": 4.04,
+   "naesinMetric": "최종등록자 주요교과 평균등급 자연계열 16개 학과 단순평균",
+   "n": 20,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 25,
+    "수학Ⅱ": 40,
+    "미적분": 40,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 40,
+   "visual": 0,
+   "lvl": 4.15,
+   "topUnits": [
+    "함수의 극한과 연속",
+    "적분법",
+    "수열"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "최적2단"
+   ]
+  },
+  "SHU": {
+   "name": "신한대",
+   "minutes": 80,
+   "items": 14,
+   "perItem": 5.7,
+   "recordPct": 0,
+   "rate": 9.93,
+   "real": null,
+   "pass": null,
+   "naesin": 4.0,
+   "naesinMetric": "학생부 등급 평균 자연 3개 학과(기계 SW융합 전자) 단순평균",
+   "n": 30,
+   "years": "2025·2026",
+   "units": {
+    "수학Ⅰ": 47,
+    "수학Ⅱ": 53,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 97,
+   "proof": 3,
+   "cls": 0,
+   "visual": 20,
+   "lvl": 3.13,
+   "topUnits": [
+    "지수함수와 로그함수",
+    "함수의 극한과 연속",
+    "미분"
+   ],
+   "topForms": [
+    "추론",
+    "존재"
+   ]
+  },
+  "AJOU": {
+   "name": "아주대",
+   "minutes": 120,
+   "items": 2,
+   "perItem": 60.0,
+   "recordPct": 10,
+   "rate": 43.29,
+   "real": null,
+   "pass": null,
+   "naesin": 3.44,
+   "naesinMetric": "교과·논술=70%cut 등급 / 학종(ACE)=최종등록자 평균",
+   "n": 20,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 80,
+    "수학Ⅱ": 70,
+    "미적분": 80,
+    "확률과통계": 10,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 35,
+   "visual": 70,
+   "lvl": 4.8,
+   "topUnits": [
+    "적분법",
+    "미분",
+    "적분"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "구성"
+   ]
+  },
+  "YONSEI": {
+   "name": "연세대",
+   "minutes": null,
+   "items": null,
+   "perItem": null,
+   "recordPct": 0,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 18,
+   "years": "2024·2025·2026",
+   "units": {
+    "수학Ⅰ": 17,
+    "수학Ⅱ": 44,
+    "미적분": 67,
+    "확률과통계": 33,
+    "기하": 28
+   },
+   "geom": 22,
+   "shortPct": 22,
+   "proof": 6,
+   "cls": 17,
+   "visual": 22,
+   "lvl": 4.72,
+   "topUnits": [
+    "통계",
+    "평면벡터",
+    "경우의 수"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "이중세기"
+   ]
+  },
+  "YSM": {
+   "name": "연세대(미래)",
+   "minutes": null,
+   "items": null,
+   "perItem": null,
+   "recordPct": 20,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 21,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 48,
+    "수학Ⅱ": 43,
+    "미적분": 48,
+    "확률과통계": 5,
+    "기하": 14
+   },
+   "geom": 14,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 10,
+   "visual": 19,
+   "lvl": 3.86,
+   "topUnits": [
+    "적분법",
+    "적분",
+    "방정식과 부등식"
+   ],
+   "topForms": [
+    "추론",
+    "구성",
+    "분류"
+   ]
+  },
+  "EUL": {
+   "name": "을지대",
+   "minutes": 70,
+   "items": 14,
+   "perItem": 5.0,
+   "recordPct": 20,
+   "rate": 9.14,
+   "real": null,
+   "pass": null,
+   "naesin": 4.93,
+   "naesinMetric": "최종등록자 교과성적 학생부등급 평균 자연계열학부",
+   "n": 60,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 48,
+    "수학Ⅱ": 52,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 65,
+   "proof": 0,
+   "cls": 2,
+   "visual": null,
+   "lvl": 3.22,
+   "topUnits": [],
+   "topForms": [
+    "추론",
+    "최적2단",
+    "귀납구조"
+   ]
+  },
+  "EWHA": {
+   "name": "이화여대",
+   "minutes": 100,
+   "items": null,
+   "perItem": null,
+   "recordPct": 0,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 30,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 33,
+    "수학Ⅱ": 47,
+    "미적분": 73,
+    "확률과통계": 7,
+    "기하": 7
+   },
+   "geom": 7,
+   "shortPct": 0,
+   "proof": 33,
+   "cls": 13,
+   "visual": 17,
+   "lvl": 4.8,
+   "topUnits": [
+    "적분법",
+    "미분법",
+    "도형의 방정식"
+   ],
+   "topForms": [
+    "추론",
+    "일반화",
+    "점화"
+   ]
+  },
+  "INHA": {
+   "name": "인하대",
+   "minutes": 100,
+   "items": null,
+   "perItem": null,
+   "recordPct": 10,
+   "rate": 19.49,
+   "real": 15.71,
+   "pass": null,
+   "naesin": 3.63,
+   "naesinMetric": "최종등록자 교과등급 50%cut 자연 공통 19개 학과 단순평균",
+   "n": 26,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 31,
+    "수학Ⅱ": 73,
+    "미적분": 58,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 12,
+   "cls": 23,
+   "visual": 31,
+   "lvl": 4.62,
+   "topUnits": [
+    "미분",
+    "적분법",
+    "미분법"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "최적2단"
+   ]
+  },
+  "CAU": {
+   "name": "중앙대",
+   "minutes": 120,
+   "items": 3,
+   "perItem": null,
+   "recordPct": 20,
+   "rate": 88.4,
+   "real": 24.19,
+   "pass": null,
+   "naesin": 3.38,
+   "naesinMetric": "합격자 교과등급 평균(서울캠 자연 5개 학과 단순평균: 화학공학·기계공학",
+   "n": 37,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 32,
+    "수학Ⅱ": 22,
+    "미적분": 51,
+    "확률과통계": 19,
+    "기하": 24
+   },
+   "geom": 24,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 38,
+   "visual": 43,
+   "lvl": 4.59,
+   "topUnits": [
+    "적분법",
+    "미분법",
+    "평면벡터"
+   ],
+   "topForms": [
+    "분류",
+    "추론",
+    "최적2단"
+   ]
+  },
+  "TUK": {
+   "name": "한국공학대",
+   "minutes": 80,
+   "items": 9,
+   "perItem": 8.9,
+   "recordPct": 20,
+   "rate": 12.48,
+   "real": null,
+   "pass": null,
+   "naesin": 4.3,
+   "naesinMetric": "최종등록자 학생부 평균등급(전체 합계)",
+   "n": 54,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 63,
+    "수학Ⅱ": 70,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 4,
+   "proof": 0,
+   "cls": 4,
+   "visual": null,
+   "lvl": 3.44,
+   "topUnits": [
+    "적분",
+    "지수함수와 로그함수",
+    "미분"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "최적2단"
+   ]
+  },
+  "KUT": {
+   "name": "한국기술교육대",
+   "minutes": 80,
+   "items": 10,
+   "perItem": 8.0,
+   "recordPct": 0,
+   "rate": 19.5,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 60,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 40,
+    "수학Ⅱ": 60,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 100,
+   "proof": 0,
+   "cls": 20,
+   "visual": 8,
+   "lvl": 4.15,
+   "topUnits": [],
+   "topForms": [
+    "추론",
+    "분류",
+    "구성"
+   ]
+  },
+  "HUFS": {
+   "name": "한국외대",
+   "minutes": 90,
+   "items": null,
+   "perItem": null,
+   "recordPct": 0,
+   "rate": null,
+   "real": 14.08,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 35,
+   "years": "2024·2025·2026",
+   "units": {
+    "수학Ⅰ": 49,
+    "수학Ⅱ": 51,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 11,
+   "cls": 31,
+   "visual": 23,
+   "lvl": 4.0,
+   "topUnits": [
+    "미분",
+    "수열",
+    "함수의 극한과 연속"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "최적2단"
+   ]
+  },
+  "KAU": {
+   "name": "한국항공대",
+   "minutes": 90,
+   "items": 2,
+   "perItem": 45.0,
+   "recordPct": 0,
+   "rate": 19.72,
+   "real": 7.9,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 12,
+   "years": "2024·2025·2026",
+   "units": {
+    "수학Ⅰ": 100,
+    "수학Ⅱ": 83,
+    "미적분": 33,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 17,
+   "visual": 0,
+   "lvl": 4.33,
+   "topUnits": [
+    "미분법",
+    "미분법·적분법"
+   ],
+   "topForms": [
+    "추론",
+    "최적2단",
+    "분류"
+   ]
+  },
+  "HSU": {
+   "name": "한성대",
+   "minutes": null,
+   "items": null,
+   "perItem": null,
+   "recordPct": 20,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null
+  },
+  "HSN": {
+   "name": "한신대",
+   "minutes": 80,
+   "items": 5,
+   "perItem": 16.0,
+   "recordPct": 0,
+   "rate": 5.44,
+   "real": null,
+   "pass": null,
+   "naesin": 4.8,
+   "naesinMetric": "최종합격자 평균등급(AI·SW계열)",
+   "n": 38,
+   "years": "2025·2026",
+   "units": {
+    "수학Ⅰ": 53,
+    "수학Ⅱ": 47,
+    "미적분": 0,
+    "확률과통계": 0,
+    "기하": 0
+   },
+   "geom": 0,
+   "shortPct": 61,
+   "proof": 0,
+   "cls": 18,
+   "visual": null,
+   "lvl": 3.32,
+   "topUnits": [
+    "미분",
+    "수열",
+    "함수의 극한과 연속"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "구성"
+   ]
+  },
+  "HYU": {
+   "name": "한양대",
+   "minutes": 90,
+   "items": 2,
+   "perItem": 45.0,
+   "recordPct": 10,
+   "rate": 111.75,
+   "real": null,
+   "pass": 54.08,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 18,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 67,
+    "수학Ⅱ": 61,
+    "미적분": 78,
+    "확률과통계": 6,
+    "기하": 44
+   },
+   "geom": 44,
+   "shortPct": 0,
+   "proof": 0,
+   "cls": 39,
+   "visual": 67,
+   "lvl": 4.56,
+   "topUnits": [
+    "적분법",
+    "공간도형과 공간좌표",
+    "미분법"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "최적2단"
+   ]
+  },
+  "ERICA": {
+   "name": "한양대(ERICA)",
+   "minutes": null,
+   "items": null,
+   "perItem": null,
+   "recordPct": 0,
+   "rate": null,
+   "real": null,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null
+  },
+  "HONGIK": {
+   "name": "홍익대",
+   "minutes": 120,
+   "items": null,
+   "perItem": null,
+   "recordPct": 10,
+   "rate": 20.4,
+   "real": 6.47,
+   "pass": null,
+   "naesin": null,
+   "naesinMetric": null,
+   "n": 26,
+   "years": "2025·2026·2027",
+   "units": {
+    "수학Ⅰ": 54,
+    "수학Ⅱ": 42,
+    "미적분": 15,
+    "확률과통계": 8,
+    "기하": 15
+   },
+   "geom": 15,
+   "shortPct": 65,
+   "proof": 0,
+   "cls": 12,
+   "visual": 23,
+   "lvl": 3.54,
+   "topUnits": [
+    "지수함수와 로그함수",
+    "미분",
+    "수열"
+   ],
+   "topForms": [
+    "추론",
+    "분류",
+    "점화"
+   ]
+  }
+ }
+}

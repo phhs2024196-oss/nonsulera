@@ -6,6 +6,7 @@ import Bars from "./Bars";
 import Share from "./Share";
 import Evidence from "./Evidence";
 import { axes, clarity, poleInfo, typeCodes, types, type Pole } from "@/lib/test";
+import { fitSchools } from "@/lib/recommend";
 
 export function generateStaticParams() {
   return typeCodes.map((code) => ({ code }));
@@ -27,6 +28,7 @@ export default async function Result({ params, searchParams }: { params: Promise
   const [think, write, tempo, plan] = poles.map((p) => poleInfo[p]);
   const books = [write.book, think.book, tempo.book, plan.book];
   // 50:50에 가까운 축은 반대쪽 처방도 같이 보여 준다
+  const fits = fitSchools(code, mine);
   const edge = mine ? axes.map((ax, i) => ({ ax, i, pct: mine[i] })).filter((x) => clarity(x.pct) === "경계") : [];
   return (
     <div className="wrap article" style={{ maxWidth: 820 }}>
@@ -60,6 +62,18 @@ export default async function Result({ params, searchParams }: { params: Promise
 
       <h2 className="rh">숫자로 본 잘 맞는 시험</h2>
       {poles.map((p) => <Evidence key={p} pole={p} />)}
+
+      <h2 className="rh">시험 스타일이 잘 맞는 대학</h2>
+      <p className="muted">우리 기출 DB(최근 3개년)와 모집요강 숫자로 내 유형과 시험 방식이 얼마나 맞는지 계산했어요. {mine ? "축별로 뚜렷한 성향일수록 더 크게 반영했어요." : "검사를 직접 하면 축별 뚜렷함까지 반영돼요."}</p>
+      <ol className="fit-list">
+        {fits.map((f, i) => (
+          <li key={f.code}>
+            <div className="fit-head"><b>{i + 1}. {f.name}</b><span className="fit-bar" aria-label={`맞는 정도 ${f.score}점`}><span style={{ width: `${f.score}%` }} /></span><span className="faint">{f.score}</span></div>
+            {f.reasons.length > 0 && <p className="faint">{f.reasons.join(" · ")}</p>}
+          </li>
+        ))}
+      </ol>
+      <p className="faint">시험 방식이 맞는다는 뜻이지 합격 가능성은 아니에요. 수능 최저·학생부까지 같이 보려면 <Link href="/diagnosis">내 대학 진단</Link>에서 등급을 넣어 보세요. 점수는 45개 대학 중 상대 순위(100이 가장 잘 맞음)예요.</p>
 
       <h2 className="rh">먼저 볼 책</h2>
       <div className="rows">

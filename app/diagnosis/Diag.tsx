@@ -1,38 +1,70 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { judge, generalRule, type School, type Scores, type CsatStatus } from "@/lib/diag";
+import { judge, generalRule, levers, type School, type Scores, type CsatStatus, type Judge } from "@/lib/diag";
+import type { Prof } from "@/lib/recommend";
 
 type Pref = "record_weak" | "record_ok";
-const label: Record<CsatStatus, string> = { none: "최저 없음", ok: "충족 예상", short: "부족", check: "직접 확인", unknown: "등급 입력 필요" };
-const order: Record<CsatStatus, number> = { none: 0, ok: 0, check: 1, unknown: 1, short: 2 };
+type Sort = "margin" | "fit" | "real";
+type Extra = Record<string, { book: string | null; notes: string | null }>;
+type Tier = "safe" | "edge" | "one" | "far" | "check";
+const tierName: Record<Tier, string> = { safe: "최저 여유", edge: "딱 맞음", one: "1등급 차이", far: "2등급 이상 부족", check: "직접 확인" };
+const tierOrder: Record<Tier, number> = { safe: 0, edge: 1, one: 2, check: 3, far: 4 };
 const fields: [keyof Scores, string][] = [["kor", "국어"], ["math", "수학"], ["eng", "영어"], ["tam", "탐구(상위 1과목)"], ["hist", "한국사"]];
 
-export default function Diag({ schools, loggedIn, initial }: { schools: School[]; loggedIn: boolean; initial: { diag: Record<string, unknown> | null; saved: string[] } | null }) {
+function tierOf(j: Judge): Tier {
+  if (j.status === "none") return "safe";
+  if (j.status === "check" || j.status === "unknown") return "check";
+  if (j.status === "ok") return (j.margin ?? 0) >= 1 ? "safe" : "edge";
+  return (j.margin ?? -9) >= -1 ? "one" : "far";
+}
+function badge(j: Judge): string {
+  if (j.status === "none") return "최저 없음";
+  if (j.status === "check") return "직접 확인";
+  if (j.status === "unknown") return "등급 입력 필요";
+  if (j.status === "ok") return j.margin ? `충족 · 여유 ${j.margin}` : "충족 · 딱 맞음";
+  return `${-(j.margin ?? 0)}등급 부족`;
+}
+
+export default function Diag({ schools, loggedIn, initial, profiles, fit, type, extra }: {
+  schools: School[]; loggedIn: boolean; initial: { diag: Record<string, unknown> | null; saved: string[] } | null;
+  profiles: Record<string, Prof>; fit: Record<string, number>; type: { code: string; name: string } | null; extra: Extra;
+}) {
   const d0 = (initial?.diag ?? {}) as Scores & { pref?: Pref };
   const [sc, setSc] = useState<Scores>({ kor: d0.kor, math: d0.math, eng: d0.eng, tam: d0.tam, hist: d0.hist });
   const [pref, setPref] = useState<Pref>(d0.pref ?? "record_weak");
+  const [sort, setSort] = useState<Sort>(type ? "fit" : "margin");
   const [onlyOk, setOnlyOk] = useState(false);
   const [saved, setSaved] = useState<string[]>(initial?.saved ?? []);
   const [ran, setRan] = useState(!!initial?.diag);
   const [msg, setMsg] = useState("");
 
-  const rows = useMemo(() => {
-    return schools
-      .map((s) => {
-        const g = generalRule(s);
-        const j = g ? judge(g.rule, sc) : { status: "none" as CsatStatus };
-        return { s, g, j };
-      })
-      .filter((r) => !onlyOk || r.j.status === "none" || r.j.status === "ok")
-      .sort((a, b) =>
-        order[a.j.status] - order[b.j.status] ||
-        (pref === "record_weak" ? a.s.recordPct - b.s.recordPct : 0) ||
-        a.s.short.localeCompare(b.s.short, "ko"));
-  }, [schools, sc, pref, onlyOk]);
+  const all = useMemo(() => schools.map((s) => {
+    const g = generalRule(s);
+    const j: Judge = g?.rule ? judge(g.rule, sc) : { status: "none" as CsatStatus };
+    return { s, g, j, tier: tierOf(j), p: profiles[s.code] };
+  }), [schools, sc, profiles]);
+
+  const rows = useMemo(() => all
+    .filter((r) => !onlyOk || r.tier === "safe" || r.tier === "edge")
+    .sort((a, b) => {
+      if (sort === "fit") return (fit[b.s.code] ?? -1) - (fit[a.s.code] ?? -1) || tierOrder[a.tier] - tierOrder[b.tier];
+      if (sort === "real") return (a.p?.real ?? a.p?.rate ?? 999) - (b.p?.real ?? b.p?.rate ?? 999);
+      return tierOrder[a.tier] - tierOrder[b.tier] || (b.j.margin ?? 0) - (a.j.margin ?? 0) ||
+        (pref === "record_weak" ? a.s.recordPct - b.s.recordPct : 0) || a.s.short.localeCompare(b.s.short, "ko");
+    }), [all, onlyOk, sort, fit, pref]);
+
+  const lev = useMemo(() => levers(schools, sc).filter((l) => l.opened.length), [schools, sc]);
+  const count = (t: Tier) => all.filter((r) => r.tier === t).length;
+
+  // 찜한 학교끼리 2027 시험일이 겹치는지
+  const clash = useMemo(() => {
+    const by: Record<string, string[]> = {};
+    for (const r of all) if (saved.includes(r.s.code)) for (const d of r.s.dates2027) (by[d] ??= []).push(r.s.short);
+    return Object.entries(by).filter(([, v]) => v.length > 1);
+  }, [all, saved]);
 
   const post = (body: object) => fetch("/api/diag", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-
   async function run(e: React.FormEvent) {
     e.preventDefault();
     setRan(true);
@@ -47,7 +79,7 @@ export default function Diag({ schools, loggedIn, initial }: { schools: School[]
     await post({ action: next.includes(code) ? "save_school" : "unsave", code, scores: sc, pref, saved: next });
   }
   const set = (k: keyof Scores, v: string) => setSc((s) => ({ ...s, [k]: v ? Number(v) : undefined }));
-  const counts = rows.reduce((m, r) => ({ ...m, [r.j.status]: (m[r.j.status] ?? 0) + 1 }), {} as Record<string, number>);
+  const ok = count("safe") + count("edge");
 
   return (
     <>
@@ -62,52 +94,96 @@ export default function Diag({ schools, loggedIn, initial }: { schools: School[]
             </label>
           ))}
         </div>
+        <p className="faint" style={{ marginTop: 8 }}>최근 모의고사 등급을 넣되, 수능 날 컨디션을 생각해 한 과목쯤은 한 등급 낮춰 넣어 보는 걸 권해요.</p>
         <div className="chips" style={{ marginTop: 14 }}>
           <label><input type="radio" name="pref" checked={pref === "record_weak"} onChange={() => setPref("record_weak")} />내신이 약한 편이에요</label>
           <label><input type="radio" name="pref" checked={pref === "record_ok"} onChange={() => setPref("record_ok")} />내신은 괜찮아요</label>
         </div>
         <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginTop: 18 }}>
           <button className="btn" type="submit">진단하기</button>
-          {!loggedIn && <span className="faint"><Link href="/login?next=/diagnosis">로그인</Link>하면 결과와 찜한 대학이 저장돼요.</span>}
+          {!loggedIn && <span className="faint"><Link href="/login?next=/diagnosis">로그인</Link>하면 결과와 찜한 대학이 저장되고, 유형검사 결과도 진단에 반영돼요.</span>}
           {msg && <span className="faint" role="status">{msg}</span>}
         </div>
       </form>
 
       {ran && (
         <section id="result" style={{ marginTop: 40 }}>
-          <div className="diag-sum">
-            <span><b>{(counts.none ?? 0) + (counts.ok ?? 0)}</b>곳 최저 없음·충족 예상</span>
-            <span><b>{(counts.check ?? 0) + (counts.unknown ?? 0)}</b>곳 직접 확인</span>
-            <span><b>{counts.short ?? 0}</b>곳 부족</span>
-            <label className="check" style={{ marginLeft: "auto" }}><input type="checkbox" checked={onlyOk} onChange={(e) => setOnlyOk(e.target.checked)} />가능한 곳만 보기</label>
+          <div className="diag-tiers">
+            {(["safe", "edge", "one", "far", "check"] as Tier[]).map((t) => (
+              <div key={t} className={`dt dt-${t}`}><b>{count(t)}</b><span>{tierName[t]}</span></div>
+            ))}
           </div>
-          <p className="diag-next">
-            {(() => {
-              const okRows = rows.filter((r) => r.j.status === "none" || r.j.status === "ok");
-              const noRec = okRows.filter((r) => r.s.recordPct === 0).length;
-              return okRows.length
-                ? `지금 등급으로 지원할 수 있는 ${okRows.length}곳 중 ${noRec}곳은 학생부를 보지 않아요. 마음에 드는 학교에 ☆를 누르면 내 기록에서 모집요강 소식을 받아 볼 수 있어요.`
-                : "지금 입력한 등급으로는 최저를 맞추는 곳이 적어요. 한 과목만 한 등급 올려 넣어 보면 몇 곳이 열리는지 바로 보여요.";
-            })()}
-          </p>
+
+          <div className="diag-next">
+            <p>
+              {ok
+                ? `지금 등급이면 ${all.length}곳 중 ${ok}곳은 최저를 넘거나 최저가 없어요. 그중 ${count("edge")}곳은 '딱 맞음'이라 수능 날 한 과목만 흔들려도 답안이 채점되지 않아요.`
+                : "지금 입력한 등급으로는 최저를 맞추는 곳이 적어요. 아래 '한 등급 올리면'을 먼저 보세요."}
+              {pref === "record_weak" && ` 내신이 약하다면 학생부를 보지 않는 ${all.filter((r) => (r.tier === "safe" || r.tier === "edge") && r.s.recordPct === 0).length}곳이 1순위 후보예요.`}
+            </p>
+            {lev.length > 0 && (
+              <p><b>한 등급 올리면:</b> {lev.slice(0, 2).map((l) => `${l.name} ${l.from}→${l.from - 1}등급이면 ${l.opened.length}곳(${l.opened.slice(0, 4).join(", ")}${l.opened.length > 4 ? " 외" : ""})`).join(" / ")}이 더 열려요. 최저가 걸린 학교를 노린다면 논술보다 이 과목에 먼저 시간을 쓰는 게 효율적이에요.</p>
+            )}
+            {type
+              ? <p><b>내 유형 {type.name}({type.code}):</b> '내 유형과 맞는 순'으로 정렬하면 시험 방식이 잘 맞는 학교가 위로 와요. 최저가 '딱 맞음' 이상인 학교 중 위쪽부터 고르면 돼요.</p>
+              : <p><Link href="/test">논술 유형검사</Link>를 하고 로그인해 두면 학교마다 시험 방식이 나와 얼마나 맞는지도 같이 보여 드려요.</p>}
+            {clash.length > 0 && <p><b>시험일 겹침(2027 기준):</b> {clash.map(([d, v]) => `${d.slice(5)} ${v.join("·")}`).join(", ")}. 같은 날이면 오전·오후 시간과 이동 거리를 꼭 확인하세요.</p>}
+          </div>
+
+          <div className="diag-sum">
+            <label className="faint">정렬
+              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} style={{ marginLeft: 6 }}>
+                <option value="margin">최저 여유 순</option>
+                {type && <option value="fit">내 유형과 맞는 순</option>}
+                <option value="real">경쟁률 낮은 순</option>
+              </select>
+            </label>
+            <label className="check" style={{ marginLeft: "auto" }}><input type="checkbox" checked={onlyOk} onChange={(e) => setOnlyOk(e.target.checked)} />최저 맞는 곳만 보기</label>
+          </div>
+
           <div className="diag-list">
-            {rows.map(({ s, g, j }) => (
-              <article key={s.code} className={`diag-card st-${j.status}`}>
+            {rows.map(({ s, g, j, tier, p }) => (
+              <article key={s.code} className={`diag-card st-${j.status} tier-${tier}`}>
                 <header>
                   <h3>{s.short}</h3>
-                  <span className={`tag st-${j.status}`}>{label[j.status]}</span>
+                  <span className={`tag st-${j.status}`}>{badge(j)}</span>
+                  {fit[s.code] !== undefined && <span className="tag fit" title="45개 대학 중 내 유형과 시험 방식이 맞는 정도(100이 가장 잘 맞음)">유형 적합 {fit[s.code]}</span>}
                   <button type="button" className={`star ${saved.includes(s.code) ? "on" : ""}`} onClick={() => toggle(s.code)} aria-pressed={saved.includes(s.code)} aria-label={`${s.short} 찜`}>
                     {saved.includes(s.code) ? "★" : "☆"}
                   </button>
                 </header>
                 <dl>
                   <dt>수능최저</dt>
-                  <dd>{g?.rule || "없음"}{j.mine !== undefined && <span className="faint"> · 내 {j.need?.startsWith("1개") ? "최고 등급" : "합"} {j.mine}</span>}</dd>
+                  <dd>{g?.rule || "없음"}{j.calc && <div className="faint">내 계산: {j.calc}</div>}</dd>
                   <dt>학생부</dt><dd>{s.recordPct ? `${s.recordPct}% 반영` : "반영 안 함"} <span className="faint">({s.ratio})</span></dd>
-                  {(s.exam.minutes || s.exam.items) && <><dt>시험</dt><dd>{[s.exam.minutes && `${s.exam.minutes}분`, s.exam.items].filter(Boolean).join(" · ")}</dd></>}
+                  {(s.exam.minutes || s.exam.items) && <><dt>시험</dt><dd>{[s.exam.minutes && `${s.exam.minutes}분`, s.exam.items, p?.perItem && `문항당 약 ${p.perItem}분`].filter(Boolean).join(" · ")}</dd></>}
+                  {p?.n !== undefined && (
+                    <><dt>자주 나온 것</dt><dd>
+                      {p.topUnits?.join(", ")}
+                      <div className="faint">최근 3개년 {p.n}문항: {[
+                        p.shortPct !== undefined && (p.shortPct >= 50 ? `약술·단답 ${p.shortPct}%` : `서술형 ${100 - p.shortPct}%`),
+                        p.proof ? `증명 ${p.proof}%` : null,
+                        p.cls !== undefined && `경우 나누기 ${p.cls}%`,
+                        p.visual != null && `그래프·도형 ${p.visual}%`,
+                        p.lvl && `난도 ${p.lvl.toFixed(1)}/5`,
+                      ].filter(Boolean).join(" · ")}</div>
+                    </dd></>
+                  )}
+                  {(p?.rate || s.rate2026) && (
+                    <><dt>2026 경쟁</dt><dd>
+                      {Number(p?.rate ?? s.rate2026).toFixed(1)} : 1{p?.real ? ` → 실질 ${p.real.toFixed(1)} : 1` : ""}
+                      {p?.pass ? <span className="faint"> · 최저 충족률 {p.pass}%</span> : null}
+                    </dd></>
+                  )}
+                  {p?.naesin && <><dt>합격자 내신</dt><dd>{p.naesin} <span className="faint">(2026, 9등급제, {p.naesinMetric})</span></dd></>}
                   {s.dates2027.length > 0 && <><dt>2027 시험일</dt><dd>{s.dates2027.join(", ")}</dd></>}
-                  {s.rate2026 && <><dt>2026 경쟁률</dt><dd>{Number(s.rate2026).toFixed(1)} : 1 <span className="faint">(자연계)</span></dd></>}
                 </dl>
+                {(extra[s.code]?.book || extra[s.code]?.notes) && (
+                  <p className="diag-links">
+                    {extra[s.code].book && <Link href={`/materials/jipijigi-${extra[s.code].book}`}>지피지기 {s.short}편(학교별 분석서)</Link>}
+                    {extra[s.code].notes && <Link href={`/notes/${extra[s.code].notes}`}>{s.short} 기출 오답 노트</Link>}
+                  </p>
+                )}
                 {s.csat.length > 1 && (
                   <details><summary className="faint">다른 모집단위 기준 {s.csat.length - 1}개</summary>
                     <ul>{s.csat.filter((c) => c !== g && c.rule).map((c, i) => <li key={i}><b>{c.who}</b>: {c.rule}</li>)}</ul>

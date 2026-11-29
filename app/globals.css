@@ -341,3 +341,25 @@ b.hot, .hot { color: var(--seal); }
 .report-banner b { color: var(--seal); }
 .book-badge { font-size: 11px; color: #fff; background: var(--seal); border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
 .school-grid .sg.off { opacity: .55; border-style: dashed; }
+
+/* 유형검사: 잘 맞는 대학 */
+.fit-list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
+.fit-list li { border-bottom: 1px solid var(--line, #e5e5e5); padding-bottom: 10px; }
+.fit-head { display: flex; align-items: center; gap: 12px; }
+.fit-head b { min-width: 9em; }
+.fit-bar { flex: 1; height: 8px; background: #f1f1f1; border-radius: 4px; overflow: hidden; max-width: 260px; }
+.fit-bar span { display: block; height: 100%; background: #a3271c; }
+.fit-list p { margin: 4px 0 0; font-size: 14px; }
+
+/* 내 대학 진단 v2 */
+.diag-tiers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+.diag-tiers .dt { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; text-align: center; }
+.diag-tiers .dt b { display: block; font-size: 26px; font-weight: 900; }
+.diag-tiers .dt span { font-size: 13px; color: var(--ink-faint); }
+.diag-tiers .dt-safe b, .diag-tiers .dt-edge b { color: var(--seal); }
+@media (max-width: 560px) { .diag-tiers { grid-template-columns: repeat(3, 1fr); } }
+.diag-next p { margin: 0 0 8px; }
+.diag-next p:last-child { margin-bottom: 0; }
+.tag.fit { background: #fff; border: 1px solid var(--seal); color: var(--seal); }
+.diag-card.tier-edge { border-color: var(--seal); border-style: dashed; }
+.diag-links { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 0; font-size: 14px; }
