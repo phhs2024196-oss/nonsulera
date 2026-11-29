@@ -69,7 +69,7 @@ for s in diag:
         "real": num(c.get("real_rate")) if not c.get("unsure") else None,
         "pass": num(c.get("csat_min_pass_rate")),
         "naesin": num(g.get("nonsul")),
-        "naesinMetric": (g.get("metric") or "").split(",")[0][:40] if g.get("nonsul") else None,
+        "naesinMetric": re.split(r"[,(;]", g.get("metric") or "")[0].strip()[:30] if g.get("nonsul") else None,
     }
     if p and int(p["n_recent3"]) >= 10:
         row.update({

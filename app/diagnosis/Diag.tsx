@@ -175,7 +175,7 @@ export default function Diag({ schools, loggedIn, initial, profiles, fit, type, 
                       {p?.pass ? <span className="faint"> · 최저 충족률 {p.pass}%</span> : null}
                     </dd></>
                   )}
-                  {p?.naesin && <><dt>합격자 내신</dt><dd>{p.naesin} <span className="faint">(2026, 9등급제, {p.naesinMetric})</span></dd></>}
+                  {p?.naesin && <><dt>논술 합격자 내신</dt><dd>{p.naesin} <span className="faint" title={p.naesinMetric ?? ""}>(2026 공개 입시결과 · 9등급제 · 학교마다 평균/컷 기준이 달라 참고용)</span></dd></>}
                   {s.dates2027.length > 0 && <><dt>2027 시험일</dt><dd>{s.dates2027.join(", ")}</dd></>}
                 </dl>
                 {(extra[s.code]?.book || extra[s.code]?.notes) && (

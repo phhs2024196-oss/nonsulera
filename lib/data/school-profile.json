@@ -118,9 +118,9 @@
    "items": 4,
    "perItem": 25.0,
    "recordPct": 0,
-   "rate": 58.05,
+   "rate": 59.9,
    "real": null,
-   "pass": 65.77,
+   "pass": 68.13,
    "naesin": null,
    "naesinMetric": null,
    "n": 18,
@@ -340,7 +340,7 @@
    "real": null,
    "pass": null,
    "naesin": 4.19,
-   "naesinMetric": "최종등록자 환산점수 70%컷 학생의 학생부등급(진로선택제외)",
+   "naesinMetric": "최종등록자 환산점수 70%컷 학생의 학생부등급",
    "n": 14,
    "years": "2025·2026·2027",
    "units": {
@@ -451,7 +451,7 @@
    "real": null,
    "pass": 56.0,
    "naesin": 4.76,
-   "naesinMetric": "최종등록자 등급평균(과학기술대학; 교과=고교추천"
+   "naesinMetric": "최종등록자 등급평균"
   },
   "DGU": {
    "name": "동국대",
@@ -463,7 +463,7 @@
    "real": 10.62,
    "pass": null,
    "naesin": 2.87,
-   "naesinMetric": "최종등록자 평균: 교과=학교장추천인재(전 교과목)",
+   "naesinMetric": "최종등록자 평균: 교과=학교장추천인재",
    "n": 15,
    "years": "2025·2026·2027",
    "units": {
@@ -570,7 +570,7 @@
    "real": null,
    "pass": null,
    "naesin": 4.58,
-   "naesinMetric": "최종등록자 평균(교과=고교추천",
+   "naesinMetric": "최종등록자 평균",
    "n": 20,
    "years": "2025·2026",
    "units": {
@@ -644,7 +644,7 @@
    "real": null,
    "pass": null,
    "naesin": 4.82,
-   "naesinMetric": "최종합격자 학생부 교과 50%컷 등급(교과=교과균형",
+   "naesinMetric": "최종합격자 학생부 교과 50%컷 등급",
    "n": 24,
    "years": "2025·2026·2027",
    "units": {
@@ -679,7 +679,7 @@
    "real": null,
    "pass": null,
    "naesin": 3.85,
-   "naesinMetric": "입학생(최종등록자) 평균 등급(교과=고교추천",
+   "naesinMetric": "입학생",
    "n": 18,
    "years": "2025·2026·2027",
    "units": {
@@ -716,7 +716,7 @@
    "real": null,
    "pass": null,
    "naesin": 3.96,
-   "naesinMetric": "최종등록자 학생부 전 교과 등급 평균(교과=지역균형 자연계열",
+   "naesinMetric": "최종등록자 학생부 전 교과 등급 평균",
    "n": 20,
    "years": "2025·2026·2027",
    "units": {
@@ -859,7 +859,7 @@
    "real": null,
    "pass": null,
    "naesin": 4.0,
-   "naesinMetric": "최종등록자 학생부등급평균(진로선택 제외) 자연계열 요약",
+   "naesinMetric": "최종등록자 학생부등급평균",
    "n": 24,
    "years": "2025·2026·2027",
    "units": {
@@ -896,7 +896,7 @@
    "real": null,
    "pass": null,
    "naesin": 4.7,
-   "naesinMetric": "최종합격자 학생부성적(평균) 자연계 10개 학과 단순평균",
+   "naesinMetric": "최종합격자 학생부성적",
    "n": 32,
    "years": "2025·2026·2027",
    "units": {
@@ -933,7 +933,7 @@
    "real": null,
    "pass": null,
    "naesin": 3.38,
-   "naesinMetric": "전체합격자(최초+충원) 교과등급 평균 자연계열 소계",
+   "naesinMetric": "전체합격자",
    "n": 28,
    "years": "2025·2026·2027",
    "units": {
@@ -970,7 +970,7 @@
    "real": 12.35,
    "pass": 57.34,
    "naesin": 4.04,
-   "naesinMetric": "최종등록자 주요교과 평균등급 자연계열 16개 학과 단순평균",
+   "naesinMetric": "최종등록자 주요교과 평균등급 자연계열 16개 학과 단순",
    "n": 20,
    "years": "2025·2026·2027",
    "units": {
@@ -1007,7 +1007,7 @@
    "real": null,
    "pass": null,
    "naesin": 4.0,
-   "naesinMetric": "학생부 등급 평균 자연 3개 학과(기계 SW융합 전자) 단순평균",
+   "naesinMetric": "학생부 등급 평균 자연 3개 학과",
    "n": 30,
    "years": "2025·2026",
    "units": {
@@ -1043,7 +1043,7 @@
    "real": null,
    "pass": null,
    "naesin": 3.44,
-   "naesinMetric": "교과·논술=70%cut 등급 / 학종(ACE)=최종등록자 평균",
+   "naesinMetric": "교과·논술=70%cut 등급 / 학종",
    "n": 20,
    "years": "2025·2026·2027",
    "units": {
@@ -1224,7 +1224,7 @@
    "real": 15.71,
    "pass": null,
    "naesin": 3.63,
-   "naesinMetric": "최종등록자 교과등급 50%cut 자연 공통 19개 학과 단순평균",
+   "naesinMetric": "최종등록자 교과등급 50%cut 자연 공통 19개 학과",
    "n": 26,
    "years": "2025·2026·2027",
    "units": {
@@ -1261,7 +1261,7 @@
    "real": 24.19,
    "pass": null,
    "naesin": 3.38,
-   "naesinMetric": "합격자 교과등급 평균(서울캠 자연 5개 학과 단순평균: 화학공학·기계공학",
+   "naesinMetric": "합격자 교과등급 평균",
    "n": 37,
    "years": "2025·2026·2027",
    "units": {
@@ -1298,7 +1298,7 @@
    "real": null,
    "pass": null,
    "naesin": 4.3,
-   "naesinMetric": "최종등록자 학생부 평균등급(전체 합계)",
+   "naesinMetric": "최종등록자 학생부 평균등급",
    "n": 54,
    "years": "2025·2026·2027",
    "units": {
@@ -1453,7 +1453,7 @@
    "real": null,
    "pass": null,
    "naesin": 4.8,
-   "naesinMetric": "최종합격자 평균등급(AI·SW계열)",
+   "naesinMetric": "최종합격자 평균등급",
    "n": 38,
    "years": "2025·2026",
    "units": {
