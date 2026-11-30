@@ -4,9 +4,6 @@ import type { Judge } from "./diag";
 import type { Prof } from "./recommend";
 import { subjName } from "./skill-shared";
 
-/** 진단을 여는 데 필요한 실력검사 과목(기출 비중 1·2위: 수학Ⅱ 35%, 수학Ⅰ 27%) */
-export const REQUIRED = ["algebra", "calc1"] as const;
-
 export type SkillMine = Record<string, { score: number; n: number }>; // 과목키 → 최근 2회 평균
 
 /** 최저 충족 가능성. 통계 확률이 아니라 등급 여유를 단계로 나눈 추정치(모의→수능 등급 변동 자료가 쌓이면 보정) */

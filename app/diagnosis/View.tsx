@@ -5,8 +5,8 @@ import { fitSchools, profiles, profileNote } from "@/lib/recommend";
 import { schoolBooks } from "@/lib/site";
 import { sourceItems } from "@/lib/notes";
 import { types } from "@/lib/test";
-import { REQUIRED, type SkillMine } from "@/lib/combo";
-import { subjName } from "@/lib/skill-shared";
+import type { SkillMine } from "@/lib/combo";
+import { SUBJECTS } from "@/lib/skill-shared";
 import Link from "next/link";
 
 const ALIAS: Record<string, string> = { YONSEI: "YSU", HONGIK: "HIU" };
@@ -39,7 +39,7 @@ export default async function View({ pro }: { pro: boolean }) {
   const steps = [
     { ok: !!user, label: "로그인", href: "/login?next=/diagnosis", why: "검사 결과를 불러오려면 필요해요." },
     { ok: !!type, label: "유형 검사(3분)", href: "/test", why: "학교마다 시험 방식이 나와 맞는지 판단해요." },
-    ...REQUIRED.map((k) => ({ ok: !!skill[k], label: `실력 검사: ${subjName(k)}`, href: `/skill/${k}`, why: k === "algebra" ? "수학Ⅰ 범위. 기출 941문항 중 27%예요." : "수학Ⅱ 범위. 기출 941문항 중 35%로 가장 많아요." })),
+    { ok: SUBJECTS.some((x) => skill[x.key]), label: "실력 검사(아무 과목 1개 이상)", href: "/skill", why: "학교 기출 난도와 내 실력을 비교해요. 미적분Ⅰ(수학Ⅱ, 기출의 35%)이나 대수(수학Ⅰ, 27%)부터 보면 판단할 수 있는 학교가 가장 많아요." },
   ];
   const locked = pro && steps.some((x) => !x.ok);
   if (locked) return (
@@ -58,7 +58,7 @@ export default async function View({ pro }: { pro: boolean }) {
           </li>
         ))}
       </ol>
-      <p className="faint">미적분Ⅱ·확률과 통계·기하 실력 검사도 보면 그 과목 비중이 큰 학교까지 판단이 정확해져요.</p>
+      <p className="faint">실력 검사를 한 과목만 봐도 열리지만, 그 과목 비중이 작은 학교는 실력 판단을 보류해요. 과목을 더 볼수록 정확해져요.</p>
     </div>
   );
   return (
@@ -70,6 +70,7 @@ export default async function View({ pro }: { pro: boolean }) {
         {schools.length}개 대학을 세 가지로만 추천해요. 모의고사 등급으로 본 수능최저 충족 가능성, <a href="/skill">실력 검사</a> 점수와 학교 출제 범위·난도의 차이,
         <a href="/test">유형 검사</a> 결과와 학교 시험 방식의 궁합이에요. 경쟁률과 합격자 내신은 참고 정보로만 보여 드려요.
       </p>
+      {pro && (() => { const n = SUBJECTS.filter((x) => skill[x.key]).length; return n < 3 ? <p className="note-box" style={{ marginTop: 16 }}><b>정확도 낮음:</b> 실력 검사를 {n}과목만 봐서 그 과목 비중이 작은 학교는 실력 판단을 보류하거나 오차가 커요. 대수·미적분Ⅰ·미적분Ⅱ까지 보면 대부분 학교를 판단할 수 있어요. <Link href="/skill">실력 검사 더 보기</Link></p> : null; })()}
       <Diag schools={schools} loggedIn={!!user} initial={initial} profiles={profiles} fit={fit} why={why} skill={skill} type={typeInfo} extra={extra} pro={pro} />
       <p className="faint" style={{ marginTop: 40, maxWidth: "48em" }}>
         기준: 각 대학 {diagYear}학년도 대학입학전형시행계획(일반 모집단위). 시험 시간·문항과 날짜는 2027학년도 모집요강, 경쟁률은 2026학년도 자연계 논술 입시결과예요.
