@@ -8,7 +8,7 @@ export const site = {
   instagram: "https://www.instagram.com/nonsulera",
   youtube: "https://www.youtube.com/channel/UC29K8QGvD7m5WKuFDuH51Cw",
   // 검색 콘솔 소유 확인 코드(meta 태그의 content 값). 비워 두면 태그를 내지 않는다
-  verify: { google: "", naver: "" },
+  verify: { google: "", naver: "562f5753cd37ebe48566ff6aa47adba196ff5ea7" },
 };
 
 export type Material = {
