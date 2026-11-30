@@ -76,6 +76,6 @@ export function recommend(j: Judge, p: Prof | undefined, mine: SkillMine, typeFi
   const band = !w.length ? "근거 부족" : score >= 70 ? "적극 추천" : score >= 55 ? "추천" : score >= 40 ? "고려" : score >= 25 ? "도전" : "비추천";
   const sk = skill?.gap != null ? `실력은 이 학교 기출 기준보다 ${skill.gap >= 0 ? `${skill.gap}점 높아` : `${-skill.gap}점 낮아`} ${skill.kind}` : "실력은 응시 과목이 부족해 판단 보류";
   const ty = type === null ? "" : type >= 65 ? ", 시험 방식도 내 유형과 잘 맞아요" : type >= 45 ? ", 시험 방식은 내 유형과 무난해요" : ", 다만 시험 방식이 내 유형과 덜 맞아요";
-  const verdict = `${band}. ${chance.w === 1 ? "수능최저가 없고" : `최저 충족 가능성은 ${chance.label}`}, ${sk}${ty}.`;
+  const verdict = `${band}. 최저 충족 가능성 ${chance.label}, ${sk}${ty}.`;
   return { verdict, weak, todo, score, band, basis, chance, skill, type };
 }
