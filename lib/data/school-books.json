@@ -1,5 +1,13 @@
 [
  {
+  "code": "GCU",
+  "name": "가천대",
+  "file": "/files/schools/jipijigi-gcu.pdf",
+  "updated": "2026-12-01",
+  "pages": 18,
+  "summary": "가천대 자연계열 논술은 80분 동안 국어 6문항과 수학 9문항을 푸는 약술형입니다. 대학이 적은 수학 9문항의 예상 시간은 모두 합해 48분, 문항 하나에 4~7분입니다. 이 짧은 시간 안에 정확히 푸는 연습 방법과 2028 대비 방법을 정리했습니다."
+ },
+ {
   "code": "CUK",
   "name": "가톨릭대",
   "file": "/files/schools/jipijigi-cuk.pdf",
