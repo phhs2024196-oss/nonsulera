@@ -7,6 +7,8 @@ export const site = {
     "수리논술만 다루는 논술의 시대. 대학이 공개한 자료와 숫자로 논술을 설명하고, 무료 총론 「지피지기」를 배포합니다.",
   instagram: "https://www.instagram.com/nonsulera",
   youtube: "https://www.youtube.com/channel/UC29K8QGvD7m5WKuFDuH51Cw",
+  // 검색 콘솔 소유 확인 코드(meta 태그의 content 값). 비워 두면 태그를 내지 않는다
+  verify: { google: "", naver: "" },
 };
 
 export type Material = {

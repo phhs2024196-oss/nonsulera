@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   description: site.description,
   openGraph: { siteName: site.name, locale: "ko_KR", type: "website", images: ["/brand/logo_main.png"] },
   icons: { icon: "/brand/logo_main.png" },
+  // "./"는 각 페이지 자기 주소로 풀린다(쿼리 제외). 페이지가 따로 지정하면 그쪽이 우선
+  alternates: { canonical: "./" },
+  // 검색 콘솔 소유 확인 코드: lib/site.ts의 verify에 넣으면 <meta>로 나간다
+  verification: {
+    ...(site.verify.google ? { google: site.verify.google } : {}),
+    ...(site.verify.naver ? { other: { "naver-site-verification": site.verify.naver } } : {}),
+  },
 };
 
 const orgLd = {

@@ -15,5 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...qna.map((x) => ({ url: u(`/qna/${x.slug}`), lastModified: x.updated })),
     { url: u("/books") },
     { url: u("/grading") },
+    { url: u("/diagnosis"), priority: 0.8 },
+    { url: u("/notes") },
+    { url: u("/privacy"), priority: 0.1 },
   ];
 }
