@@ -397,3 +397,11 @@ b.hot, .hot { color: var(--seal); }
 .rec-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .rec-head b { font-size: 26px; color: var(--seal); }
 .rec-head span:nth-child(2) { font-weight: 700; }
+.rec-verdict { margin: 6px 0 2px; font-weight: 600; }
+.unlock { list-style: none; padding: 0; margin: 28px 0; }
+.unlock li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1px solid #e3e5e9; border-radius: 12px; margin-bottom: 10px; }
+.unlock li > span { flex: none; font-size: 13px; font-weight: 700; color: #fff; background: var(--seal); border-radius: 999px; padding: 3px 10px; }
+.unlock li.done > span { background: #2f7d4f; }
+.diag-tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+.diag-tabs a { padding: 8px 14px; border: 1px solid #cfd3d9; border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 14px; }
+.diag-tabs a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
