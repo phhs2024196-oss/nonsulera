@@ -4,9 +4,6 @@ import type { Judge } from "./diag";
 import type { Prof } from "./recommend";
 import { subjName } from "./skill-shared";
 
-/** 진단을 여는 데 필요한 실력검사 과목(기출 비중 1·2위: 수학Ⅱ 35%, 수학Ⅰ 27%) */
-export const REQUIRED = ["algebra", "calc1"] as const;
-
 export type SkillMine = Record<string, { score: number; n: number }>; // 과목키 → 최근 2회 평균
 
 /** 최저 충족 가능성. 통계 확률이 아니라 등급 여유를 단계로 나눈 추정치(모의→수능 등급 변동 자료가 쌓이면 보정) */
@@ -43,7 +40,7 @@ export function skillFit(p: Prof | undefined, mine: SkillMine) {
   return { parts, coverage, target, score, gap, match, kind };
 }
 
-export type Rec = { verdict: string; weak: string | null; todo: string[]; score: number | null; band: string; basis: string[]; chance: ReturnType<typeof csatChance>; skill: ReturnType<typeof skillFit>; type: number | null };
+export type Rec = { score: number | null; band: string; basis: string[]; chance: ReturnType<typeof csatChance>; skill: ReturnType<typeof skillFit>; type: number | null };
 
 export function recommend(j: Judge, p: Prof | undefined, mine: SkillMine, typeFit: number | undefined): Rec {
   const chance = csatChance(j);
@@ -54,28 +51,9 @@ export function recommend(j: Judge, p: Prof | undefined, mine: SkillMine, typeFi
   if (skill?.match != null) { w.push([0.6, skill.match]); basis.push("실력"); }
   if (type !== null) { w.push([0.4, type]); basis.push("유형"); }
   const fitPart = w.length ? w.reduce((a, [k, v]) => a + k * v, 0) / w.reduce((a, [k]) => a + k, 0) : 50; // 근거가 없으면 중립
-  // 가장 약한 근거와 할 일
-  const parts: [string, number][] = [];
-  if (chance.w !== null) parts.push(["최저", chance.w * 100]);
-  if (skill?.match != null) parts.push(["실력", skill.match]);
-  if (type !== null) parts.push(["유형", type]);
-  const low = parts.sort((a, b) => a[1] - b[1])[0];
-  const weak = low && low[1] < 60 ? low[0] : null;
-  const todo: string[] = [];
-  if (chance.w === null) todo.push(chance.label === "직접 확인" ? "모집요강의 최저 조건을 직접 확인하세요." : "이 학교 최저에 쓰이는 과목 등급을 입력하세요.");
-  else if (chance.w <= 0.5 && chance.w < 1) todo.push(j.calc ? `최저: ${j.calc}. 한 과목을 한 등급 올리는 게 가장 큰 변수예요.` : "최저 여유를 1등급 이상 만드는 게 먼저예요.");
-  if (skill) {
-    const miss = skill.parts.filter((x) => x.score === null && x.share >= 15);
-    if (miss.length) todo.push(`${miss.map((x) => `${x.name}(${x.share}%)`).join(", ")} 실력 검사를 보면 판단이 정확해져요.`);
-    const lowSub = skill.parts.filter((x) => x.score !== null && x.share >= 20).sort((a, b) => (a.score as number) - (b.score as number))[0];
-    if (lowSub && skill.gap != null && skill.gap < 0) todo.push(`비중 ${lowSub.share}%인 ${lowSub.name}(${lowSub.score}점)부터 올리세요.`);
-  }
-  if (chance.w === null) return { verdict: "최저를 계산하지 못해 순위에서 뺐어요.", weak, todo, score: null, band: chance.label, basis, chance, skill, type };
+  if (chance.w === null) return { score: null, band: chance.label, basis, chance, skill, type };
   basis.unshift("최저");
   const score = Math.round(chance.w * fitPart);
   const band = !w.length ? "근거 부족" : score >= 70 ? "적극 추천" : score >= 55 ? "추천" : score >= 40 ? "고려" : score >= 25 ? "도전" : "비추천";
-  const sk = skill?.gap != null ? `실력은 이 학교 기출 기준보다 ${skill.gap >= 0 ? `${skill.gap}점 높아` : `${-skill.gap}점 낮아`} ${skill.kind}` : "실력은 응시 과목이 부족해 판단 보류";
-  const ty = type === null ? "" : type >= 65 ? ", 시험 방식도 내 유형과 잘 맞아요" : type >= 45 ? ", 시험 방식은 내 유형과 무난해요" : ", 다만 시험 방식이 내 유형과 덜 맞아요";
-  const verdict = `${band}. 최저 충족 가능성 ${chance.label}, ${sk}${ty}.`;
-  return { verdict, weak, todo, score, band, basis, chance, skill, type };
+  return { score, band, basis, chance, skill, type };
 }

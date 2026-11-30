@@ -28,9 +28,9 @@ function badge(j: Judge): string {
   return `${-(j.margin ?? 0)}등급 부족`;
 }
 
-export default function Diag({ schools, loggedIn, initial, profiles, fit, why, skill, type, extra, pro }: {
+export default function Diag({ schools, loggedIn, initial, profiles, fit, why, skill, type, extra }: {
   schools: School[]; loggedIn: boolean; initial: { diag: Record<string, unknown> | null; saved: string[] } | null;
-  profiles: Record<string, Prof>; fit: Record<string, number>; why: Record<string, string[]>; skill: SkillMine; pro: boolean; type: { code: string; name: string } | null; extra: Extra;
+  profiles: Record<string, Prof>; fit: Record<string, number>; why: Record<string, string[]>; skill: SkillMine; type: { code: string; name: string } | null; extra: Extra;
 }) {
   const d0 = (initial?.diag ?? {}) as Scores & { pref?: Pref };
   const [sc, setSc] = useState<Scores>({ kor: d0.kor, math: d0.math, eng: d0.eng, tam: d0.tam, hist: d0.hist });
@@ -166,7 +166,6 @@ export default function Diag({ schools, loggedIn, initial, profiles, fit, why, s
                 </header>
                 <div className="rec-box">
                   <div className="rec-head"><b>{rec.score ?? "-"}</b><span>{rec.band}</span><span className="faint">근거: {rec.basis.join(" · ") || "없음"}</span></div>
-                  {pro && <p className="rec-verdict">{rec.verdict}{rec.weak && <span className="faint"> 가장 약한 근거: {rec.weak}.</span>}</p>}
                   <ul>
                     <li><b>최저 가능성 {rec.chance.label}</b> {rec.chance.why}</li>
                     {rec.skill && (
@@ -175,7 +174,6 @@ export default function Diag({ schools, loggedIn, initial, profiles, fit, why, s
                         {rec.skill.gap == null ? ` 출제 비중의 ${rec.skill.coverage}%만 응시해서 계산하지 않았어요.` : rec.skill.gap >= 10 ? " 이 학교 기출 난도보다 여유가 있어요." : rec.skill.gap >= 0 ? " 이 학교 기출 난도에 맞는 수준이에요." : rec.skill.gap >= -10 ? " 조금 부족해요. 비중 큰 과목부터 올리세요." : " 차이가 커요. 이 학교 기출은 기본기를 다진 뒤에 푸세요."}
                       </li>
                     )}
-                    {pro && rec.todo.length > 0 && <li><b>할 일</b> {rec.todo.join(" ")}</li>}
                     {rec.type !== null && <li><b>유형 적합 {rec.type}</b> {why[s.code]?.length ? why[s.code].join(" · ") : "시험 방식과 내 유형이 특별히 맞거나 어긋나는 점이 적어요."}</li>}
                   </ul>
                 </div>

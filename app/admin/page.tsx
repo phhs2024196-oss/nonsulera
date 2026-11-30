@@ -26,7 +26,7 @@ const nameOf = (k: string) => {
 };
 const fixed: Record<string, string> = {
   "/": "첫 화면", "/books": "교재 소개", "/materials": "무료 자료 목록", "/qna": "질문과 답 목록", "/test": "논술 유형 검사",
-  "/grading": "답안 첨삭 안내", "/notes": "기출 오답 노트", "/notes/print": "오답 요약(인쇄)", "/notes/report": "약점 리포트", "/qna/ask": "질문하기", "/login": "로그인", "/me": "내 정보", "/privacy": "개인정보 처리방침", "/admin": "관리자", "/diagnosis": "간단 대학 진단", "/diagnosis/pro": "전문 대학 진단", "/skill": "실력 검사",
+  "/grading": "답안 첨삭 안내", "/notes": "기출 오답 노트", "/notes/print": "오답 요약(인쇄)", "/notes/report": "약점 리포트", "/qna/ask": "질문하기", "/login": "로그인", "/me": "내 정보", "/privacy": "개인정보 처리방침", "/admin": "관리자", "/diagnosis": "내 대학 진단", "/skill": "실력 검사",
 };
 const pageName = (path: string) => {
   const p = (path || "/").split("?")[0].replace(/\/$/, "") || "/";
@@ -191,7 +191,6 @@ export default async function Admin() {
           <Table head={["과목", "문항 은행", "쉬움·보통·어려움·최상", "응시", "평균"]} rows={bank.map((b) => { const a = (sk.subjects as R[]).find((x) => x.subj === b.key); return [b.name, `${b.n} (${b.schools}개교)`, [1, 2, 3, 4].map((t) => b.tiers[t] ?? 0).join("·"), a ? `${a.n} (${a.users}명)` : 0, a?.avg ?? "-"]; })} />
           <Table head={["단계", "응시"]} rows={(sk.stages as R[]).map((r) => [`${r.stage}단 ${STAGES.find((s) => s.stage === r.stage)?.title ?? ""}`, r.n])} bar={1} />
           <Table head={["정답률 낮은 문항(3회 이상)", "응시", "정답률"]} rows={(sk.items as R[]).map((r) => [r.id, r.n, `${r.pct}%`])} />
-          <Table head={["전문 대학 진단 잠금 해제", "회원 수"]} rows={[["전체 회원", sk.unlock?.members ?? 0], ["유형 검사 완료", sk.unlock?.typed ?? 0], ["실력 검사 대수·미적분Ⅰ 완료", sk.unlock?.skilled ?? 0], ["진단 열림(둘 다)", sk.unlock?.unlocked ?? 0]]} bar={1} />
           <p className="faint">은행 {bankBuilt} 생성 · 다시 만들기: scripts/skill-bank/README.md</p>
         </Box>
         <Box title="찜 많이 된 대학 (대학 진단)">
