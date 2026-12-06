@@ -10,6 +10,7 @@ const links = [
   { href: "/books", label: "교재" },
   { href: "/grading", label: "답안 첨삭" },
   { href: "/qna", label: "묻고 답하기" },
+  { href: "/notice", label: "공지" },
 ];
 
 export default function Header() {

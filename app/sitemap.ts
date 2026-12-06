@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/grading") },
     { url: u("/diagnosis"), priority: 0.8 },
     { url: u("/notes") },
+    { url: u("/notice") },
     { url: u("/privacy"), priority: 0.1 },
   ];
 }

@@ -31,6 +31,21 @@ async function notice(fd: FormData) {
   revalidatePath("/admin/manage");
 }
 
+async function saveSiteNotice(fd: FormData) {
+  "use server";
+  const sb = await userClient();
+  const id = Number(fd.get("id"));
+  await sb?.rpc("admin_save_site_notice", { p_id: id || null, p_title: String(fd.get("title") ?? ""), p_body: String(fd.get("body") ?? "") });
+  revalidatePath("/admin/manage"); revalidatePath("/notice");
+}
+
+async function deleteSiteNotice(fd: FormData) {
+  "use server";
+  const sb = await userClient();
+  await sb?.rpc("admin_delete_site_notice", { p_id: Number(fd.get("id")) });
+  revalidatePath("/admin/manage"); revalidatePath("/notice");
+}
+
 export default async function Manage() {
   const sb = await userClient();
   if (!sb) notFound();
@@ -38,6 +53,8 @@ export default async function Manage() {
   if (error || !st) notFound();
   const qs = st.questions as R[];
   const open = qs.filter((q) => q.status === "open");
+  const { data: sn } = await sb.from("site_notices").select("*").order("created_at", { ascending: false }).limit(50);
+  const siteNotices = (sn ?? []) as R[];
   return (
     <div className="wrap admin" style={{ padding: "40px var(--gutter)", maxWidth: 980 }}>
       <p><Link href="/admin">← 관리자 대시보드</Link></p>
@@ -58,6 +75,27 @@ export default async function Manage() {
               <button className="btn">저장</button>
             </div>
           </form>
+        ))}
+      </section>
+
+      <section className="abox wide">
+        <h2>공지 탭 글 쓰기·고치기</h2>
+        <p className="faint">여기 올린 글은 사이트 맨 위 &apos;공지&apos; 탭에 바로 떠요.</p>
+        <form action={saveSiteNotice} className="ask">
+          <label className="f">제목<input name="title" required maxLength={120} /></label>
+          <label className="f">내용<textarea name="body" rows={4} required maxLength={4000} /></label>
+          <button className="btn">새 공지 올리기</button>
+        </form>
+        {siteNotices.map((n) => (
+          <div key={n.id} style={{ marginTop: 16, borderTop: "1px solid var(--line, #ddd)", paddingTop: 12 }}>
+            <form action={saveSiteNotice} className="ask">
+              <input type="hidden" name="id" value={n.id} />
+              <label className="f">제목<input name="title" required maxLength={120} defaultValue={n.title} /></label>
+              <label className="f">내용<textarea name="body" rows={4} required maxLength={4000} defaultValue={n.body} /></label>
+              <button className="btn">고치기</button>
+            </form>
+            <form action={deleteSiteNotice}><input type="hidden" name="id" value={n.id} /><button className="btn" style={{ background: "#7a2b22" }}>삭제</button></form>
+          </div>
         ))}
       </section>
 
