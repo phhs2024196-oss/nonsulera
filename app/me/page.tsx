@@ -58,6 +58,13 @@ export default async function Me() {
         )}
       </section>
 
+      {data?.is_admin && (
+        <section className="me-sec">
+          <h2 className="rh">관리자</h2>
+          <p><Link className="btn" href="/admin">관리자 페이지로 가기</Link></p>
+        </section>
+      )}
+
       <section className="me-sec">
         <h2 className="rh">내 대학 진단</h2>
         {diag ? (
