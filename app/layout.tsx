@@ -32,6 +32,16 @@ const orgLd = {
   sameAs: [site.instagram, site.youtube],
 };
 
+// 검색 결과에 사이트 이름("논술의 시대")이 뜨도록 돕는 WebSite 표시(구글 사이트 이름 기준)
+const siteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  alternateName: ["논술의시대", "nonsulera"],
+  url: `${site.url}/`,
+  inLanguage: "ko",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
@@ -41,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
         <Header />
         <main>{children}</main>
         <Footer />
