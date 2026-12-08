@@ -9,6 +9,15 @@ import Link from "next/link";
 import { shortName, pastItems, bookSources, plannedBooks } from "@/lib/notes";
 import { bankStats, bankBuilt } from "@/lib/skill";
 import { STAGES } from "@/lib/skill-shared";
+import { revalidatePath } from "next/cache";
+import { KRW_PER_USD, MODEL, gradingBuilt, gradingReady, itemList } from "@/lib/grading";
+
+async function setGrading(f: FormData) {
+  "use server";
+  const sb = await userClient();
+  await sb?.rpc("admin_grading_set", { p_user: Number(f.get("u")), p_site: Number(f.get("s")), p_enabled: f.get("e") === "on" });
+  revalidatePath("/admin");
+}
 
 export const metadata: Metadata = { title: "관리자", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -103,6 +112,8 @@ export default async function Admin() {
   const rs = (m4 ?? { top_units: [] }) as R;
   const { data: m5 } = await sb.rpc("admin_skill_stats");
   const sk = (m5 ?? { subjects: [], stages: [], items: [] }) as R;
+  const { data: m6 } = await sb.rpc("admin_grading_stats"); // 0012 실행 전이면 null
+  const gs = m6 as R | null;
   const bank = bankStats();
   const ms = (m2 ?? { questions: [], notices: [], wrong_top: [], notes_schools: [], notes_by_status: {} }) as R;
   const openQ = (ms.questions as R[]).filter((q) => q.status === "open").length;
@@ -205,6 +216,26 @@ export default async function Admin() {
       </Box>
 
       <div className="agrid">
+        <Box title="AI 첨삭 (시범)" wide>
+          {!gs ? <p className="faint">DB 준비 전(0012_grading.sql 실행 필요). 화면 열림: {gradingReady() ? "예" : "아니요"} · 문항 은행 {itemList().length}문항</p> : (
+            <>
+              <p className="faint">화면 열림 {gradingReady() ? "예" : "아니요"} · 모델 {MODEL} · 문항 은행 {itemList().length}문항({gradingBuilt}) · 비용은 토큰×정가 추정(환율 {KRW_PER_USD}원 가정)</p>
+              <div className="kpis">
+                <Kpi label="오늘" value={gs.today} /><Kpi label="7일" value={gs.week} /><Kpi label="누적" value={gs.total} sub={`실패 ${n(gs.failed)} · 회원 ${n(gs.users)}명`} />
+                <Kpi label="7일 비용(원)" value={Math.round(Number(gs.cost_week) * KRW_PER_USD)} /><Kpi label="누적 비용(원)" value={Math.round(Number(gs.cost_total) * KRW_PER_USD)} />
+              </div>
+              <form action={setGrading} style={{ margin: "12px 0", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                1인 하루 <input name="u" type="number" min={0} max={20} defaultValue={gs.settings.per_user_daily} style={{ width: 60 }} />회 ·
+                전체 하루 <input name="s" type="number" min={0} max={1000} defaultValue={gs.settings.site_daily} style={{ width: 70 }} />회 ·
+                <label><input name="e" type="checkbox" defaultChecked={gs.settings.enabled} /> 켜기</label>
+                <button className="btn ghost" type="submit">저장</button>
+              </form>
+              <Table head={["문항", "횟수"]} rows={(gs.items as R[]).map((x) => [x.item_id, x.n])} bar={1} />
+              <h3 style={{ marginTop: 12 }}>신고 {(gs.reports as R[]).length}건</h3>
+              <Table head={["시각", "문항", "사유", "AI 점수"]} rows={(gs.reports as R[]).map((x) => [kst(x.created_at), x.item_id, x.report_reason, x.total ?? "-"])} />
+            </>
+          )}
+        </Box>
         <Box title="학년"><Table head={["학년", "명"]} rows={count(P, (p) => p.grade)} bar={1} /></Box>
         <Box title="목표 학교 (직접 입력)"><Table head={["학교", "명"]} rows={count(P, (p) => p.target_schools).slice(0, 20)} bar={1} /></Box>
         <Box title="자신 있는 과목"><Table head={["과목", "명"]} rows={count(P, (p) => p.strengths)} bar={1} /></Box>

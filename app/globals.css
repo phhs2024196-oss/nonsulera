@@ -405,3 +405,11 @@ b.hot, .hot { color: var(--seal); }
 .diag-tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
 .diag-tabs a { padding: 8px 14px; border: 1px solid #cfd3d9; border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 14px; }
 .diag-tabs a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* AI 첨삭 */
+.gr section{margin:28px 0}.gr select{padding:6px 8px;font:inherit;max-width:100%}.gr textarea{width:100%;font:inherit;padding:10px;box-sizing:border-box}
+.gr-limits{font-size:14px;color:#444}.gr-small{font-size:13px;color:#666}.gr-warn{background:#fff4e5;border-left:3px solid #a3271c;padding:8px 12px;font-size:14px}
+.gr-err{color:#a3271c;font-size:14px}.gr-busy{font-weight:700}.gr-thumbs{display:flex;gap:8px;flex-wrap:wrap}.gr-thumbs img{height:120px;border:1px solid #ddd}
+.gr-problem{border:1px solid #ddd;padding:10px 14px;margin-top:12px}.gr-stim{background:#fafafa;padding:6px 10px;margin:6px 0}.gr-agree{display:block;font-size:14px;margin-top:12px}
+.gr-total{font-size:20px}.gr-total b{color:#a3271c;font-size:28px}.gr-table{width:100%;border-collapse:collapse;font-size:14px}.gr-table td,.gr-table th{border-top:1px solid #e5e5e5;padding:8px;vertical-align:top;text-align:left}
+.gr-table blockquote{margin:0 0 4px;padding:4px 8px;background:#f5f5f5;border-left:3px solid #bbb}.gr-report{margin:16px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
