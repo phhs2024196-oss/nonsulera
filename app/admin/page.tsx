@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { userClient } from "@/lib/supabase/server";
-import { books, materials, schoolBooks } from "@/lib/site";
+import { answerSheetName, answerSheets, answerSheetsMissing, books, materials, schoolBooks } from "@/lib/site";
 import { types } from "@/lib/test";
 import { schoolName } from "@/lib/diag";
 import { qna } from "@/lib/qna";
@@ -156,6 +156,13 @@ export default async function Admin() {
             const d = (st.downloads as R[]).find((r) => r.target === `jipijigi-${b.code.toLowerCase()}`);
             return [b.name, b.updated, d?.total ?? 0, d?.unique_people ?? 0];
           }).sort((a, b) => Number(b[2]) - Number(a[2]))} bar={2} />
+        </Box>
+        <Box title={`실제 답안지 모음 (${new Set(answerSheets.map((a) => a.school)).size}개교 ${answerSheets.length}개 · 미확보 ${answerSheetsMissing.length}곳)`}>
+          <Table head={["답안지", "다운로드", "사람"]} rows={answerSheets.map((a) => {
+            const d = (st.downloads as R[]).find((r) => r.target === `as-${a.id}`);
+            return [answerSheetName(a), d?.total ?? 0, d?.unique_people ?? 0];
+          }).sort((a, b) => Number(b[1]) - Number(a[1]))} bar={1} />
+          <p className="faint">미확보: {answerSheetsMissing.map((m) => m.school).join(", ")}. 추가는 /mnt/project-files/answer-sheets/build.py 목록에 넣고 다시 실행.</p>
         </Box>
         <Box title="어디서 왔나 (30일)">
           <Table head={["유입", "방문자"]} rows={(st.referrers as R[]).map((r) => [r.source, r.visitors])} bar={1} />

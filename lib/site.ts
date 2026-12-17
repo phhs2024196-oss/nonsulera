@@ -1,4 +1,6 @@
 import schoolBookData from "./data/school-books.json";
+import answerSheetData from "./data/answer-sheets.json";
+import answerSheetMissing from "./data/answer-sheets-missing.json";
 export const site = {
   name: "논술의 시대",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -25,6 +27,12 @@ export type Material = {
 
 /** 학교편 지피지기: scripts/add-school-book.sh가 lib/data/school-books.json에 추가한다 */
 export const schoolBooks = schoolBookData as { code: string; name: string; file: string; updated: string; pages?: number; summary?: string }[];
+
+/** 대학이 공개한 실제 답안지 양식: /mnt/project-files/answer-sheets/build.py가 만든다 */
+export type AnswerSheet = { id: string; code: string; school: string; year: number; kind: string; session: string; pages: number; doc: string; url: string; note: string; file: string };
+export const answerSheets = answerSheetData as AnswerSheet[];
+export const answerSheetsMissing = answerSheetMissing as { school: string; why: string }[];
+export const answerSheetName = (a: AnswerSheet) => `${a.school} ${a.year} ${a.kind} ${a.session}`;
 
 export const materials: Material[] = [
   {
@@ -56,6 +64,20 @@ export const materials: Material[] = [
     kind: "무료 진단고사",
     summary: "실제 문제를 풀어 보고 지금 내 위치를 확인합니다.",
   },
+  {
+    slug: "answer-sheets",
+    title: "실제 답안지 모음",
+    kind: `대학 공개 답안지 양식 ${new Set(answerSheets.map((a) => a.school)).size}개교`,
+    summary: "대학이 공개한 실제 논술 답안지 양식을 학교·학년도·회차별로 모았어요. 실제 크기로 인쇄해 실전처럼 연습하세요.",
+  },
+  ...answerSheets.map((a): Material => ({
+    slug: `as-${a.id}`,
+    title: answerSheetName(a),
+    kind: "실제 답안지",
+    file: a.file,
+    pages: a.pages,
+    summary: `출처: ${a.school} ${a.doc}`,
+  })),
   ...schoolBooks.map((b): Material => ({
     slug: `jipijigi-${b.code.toLowerCase()}`,
     title: `지피지기 ${b.name}`,

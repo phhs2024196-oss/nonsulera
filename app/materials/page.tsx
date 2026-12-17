@@ -10,7 +10,7 @@ export default function Materials() {
     <div className="wrap article" style={{ maxWidth: 1080 }}>
       <h1>무료 자료</h1>
       <div className="rows">
-        {materials.filter((m) => m.kind !== "학교편").map((m) => (
+        {materials.filter((m) => m.kind !== "학교편" && m.kind !== "실제 답안지").map((m) => (
           <div className="row" key={m.slug}>
             <div>
               <Link href={`/materials/${m.slug}`} style={{ textDecoration: "none" }}><span className="t brush">{m.title}</span></Link>{" "}
@@ -20,7 +20,9 @@ export default function Materials() {
                 <p className="d">공개된 학교 {schoolBooks.length}곳: {schoolBooks.map((b, i) => <span key={b.code}>{i ? ", " : ""}<Link href={`/materials/jipijigi-${b.code.toLowerCase()}`}>{b.name}</Link></span>)}</p>
               )}
             </div>
-            {m.slug === "jipijigi-schools" && schoolBooks.length > 0 ? (
+            {m.slug === "answer-sheets" ? (
+              <Link className="btn" href="/materials/answer-sheets">학교 고르기</Link>
+            ) : m.slug === "jipijigi-schools" && schoolBooks.length > 0 ? (
               <Link className="btn" href="/materials/jipijigi-schools">학교 고르기</Link>
             ) : m.file ? (
               <a className="btn" href={`/download/${m.slug}?from=materials`}>PDF 받기</a>
