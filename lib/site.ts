@@ -31,7 +31,7 @@ export const schoolBooks = schoolBookData as { code: string; name: string; file:
 /** 대학이 공개한 실제 답안지 양식: /mnt/project-files/answer-sheets/build.py가 만든다 */
 export type AnswerSheet = { id: string; code: string; school: string; year: number; kind: string; session: string; pages: number; doc: string; url: string; note: string; file: string };
 export const answerSheets = answerSheetData as AnswerSheet[];
-export const answerSheetsMissing = answerSheetMissing as { school: string; why: string }[];
+export const answerSheetsMissing = answerSheetMissing as { school: string; why: string; checked: string }[];
 export const answerSheetName = (a: AnswerSheet) => `${a.school} ${a.year} ${a.kind} ${a.session}`;
 
 export const materials: Material[] = [

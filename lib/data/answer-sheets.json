@@ -284,5 +284,44 @@
   "url": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2025/한국외국어대학교/한국외국어대학교_2026학년도_논술가이드북.pdf",
   "note": "대학 표기: 전년도 양식, 실제와 다를 수 있음",
   "file": "/files/answer-sheets/hufs/2025-exam-1.pdf"
+ },
+ {
+  "id": "kku-2026-exam-1",
+  "code": "kku",
+  "school": "건국대학교",
+  "year": 2026,
+  "kind": "실전",
+  "session": "자연계열",
+  "pages": 1,
+  "doc": "2027학년도 KU논술가이드북 50~51쪽(PDF 26쪽)",
+  "url": "https://admission.konkuk.ac.kr/enterGthr/admission/2/71/pdf/fileDown.do",
+  "note": "대학 표기: 전년도 답안지 예시, 실제 고사 답안지와 다를 수 있음. 가이드북에 그림으로 실린 쪽",
+  "file": "/files/answer-sheets/kku/2026-exam-1.pdf"
+ },
+ {
+  "id": "kgu-2027-exam-1",
+  "code": "kgu",
+  "school": "경기대학교",
+  "year": 2027,
+  "kind": "실전",
+  "session": "논술우수자전형(계열 표기 없음)",
+  "pages": 1,
+  "doc": "2027학년도 논술가이드북 46쪽(PDF 48쪽)",
+  "url": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/경기대학교/경기대학교_2027학년도_논술가이드북.pdf",
+  "note": "대학 표기: 2027 양식은 변경될 수 있음. 한 쪽에 원고지형·줄 노트형 양식이 함께 실렸고 계열 표기는 그림이라 확인 못 함",
+  "file": "/files/answer-sheets/kgu/2027-exam-1.pdf"
+ },
+ {
+  "id": "seoultech-2027-exam-1",
+  "code": "seoultech",
+  "school": "서울과학기술대학교",
+  "year": 2027,
+  "kind": "실전",
+  "session": "답안지 예시(A3 양면 1장)",
+  "pages": 2,
+  "doc": "2027학년도 논술가이드북 34~35쪽",
+  "url": "https://admission.seoultech.ac.kr/ajaxfile/CMN_SVC/FileView.do?GBN=X12&SITE_NO=2&MENU_NO=930&CONTENTS_NO=1&TYPE_CODE=C0601",
+  "note": "대학 표기: 답안지는 A3 양면 1장, 2027 답안지는 전형 운영 상황에 따라 변경될 수 있음",
+  "file": "/files/answer-sheets/seoultech/2027-exam-1.pdf"
  }
 ]
